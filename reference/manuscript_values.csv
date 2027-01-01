@@ -1,0 +1,143 @@
+section,table,where,column,printed
+Participants,sample_flow,sample=Records in the demographic file,n,227
+Participants,sample_flow,sample=In one of the two cohorts,n,226
+Participants,sample_flow,sample=In one of the two cohorts,n_young,152
+Participants,sample_flow,sample=In one of the two cohorts,n_older,74
+Participants,sample_flow,sample=Verbal learning and cognitive block,n_young,151
+Participants,sample_flow,sample=Verbal learning and cognitive block,n_older,73
+Participants,sample_flow,sample=Perceived stress and psychosocial block,n_young,146
+Participants,sample_flow,sample=Perceived stress and psychosocial block,n_older,71
+Participants,sample_flow,"sample=Common sample (both outcomes, both blocks)",n,216
+Participants,sample_flow,"sample=Common sample (both outcomes, both blocks)",n_young,146
+Participants,sample_flow,"sample=Common sample (both outcomes, both blocks)",n_older,70
+Participants,sample_flow,sample=Common sample with lifestyle covariates,n,215
+Table 1,sample_characteristics,variable=Women; cohort=young,count,45
+Table 1,sample_characteristics,variable=Women; cohort=young,n,151
+Table 1,sample_characteristics,variable=Women; cohort=young,percent,29.8
+Table 1,sample_characteristics,variable=Women; cohort=older,count,37
+Table 1,sample_characteristics,variable=Women; cohort=older,n,74
+Table 1,sample_characteristics,variable=Women; cohort=older,percent,50.0
+Table 1,sample_characteristics,variable=Education below Gymnasium; cohort=young,count,9
+Table 1,sample_characteristics,variable=Education below Gymnasium; cohort=young,percent,6.0
+Table 1,sample_characteristics,variable=Education below Gymnasium; cohort=older,count,41
+Table 1,sample_characteristics,variable=Education below Gymnasium; cohort=older,percent,55.4
+Table 1,sample_characteristics,variable=Any smoking; cohort=young,percent,19.2
+Table 1,sample_characteristics,variable=Any smoking; cohort=older,percent,9.5
+Table 1,sample_characteristics,variable=AUDIT; cohort=young,mean,5.45
+Table 1,sample_characteristics,variable=AUDIT; cohort=young,n,145
+Table 1,sample_characteristics,variable=AUDIT; cohort=older,mean,3.08
+Table 1,sample_characteristics,variable=AUDIT; cohort=older,n,72
+Table 1,sample_characteristics,variable=Positive urine drug screen; cohort=young,count,8
+Table 1,sample_characteristics,variable=Positive urine drug screen; cohort=young,n,146
+Table 1,sample_characteristics,variable=Positive urine drug screen; cohort=young,percent,5.5
+Table 1,sample_characteristics,variable=Positive urine drug screen; cohort=older,count,4
+Table 1,sample_characteristics,variable=Positive urine drug screen; cohort=older,n,72
+Table 1,sample_characteristics,variable=Positive urine drug screen; cohort=older,percent,5.6
+RQ1,cohort_differences,variable=CVLT_6,n,224
+RQ1,cohort_differences,variable=CVLT_6,estimate,-11.58
+RQ1,cohort_differences,variable=CVLT_6,ci_low,-14.23
+RQ1,cohort_differences,variable=CVLT_6,ci_high,-8.93
+RQ1,cohort_differences,variable=CVLT_6,p,9.85e-18
+RQ1,cohort_differences,variable=CVLT_6,q,1.97e-17
+RQ1,cohort_differences,variable=PSQ_OverallScore,n,218
+RQ1,cohort_differences,variable=PSQ_OverallScore,estimate,-11.50
+RQ1,cohort_differences,variable=PSQ_OverallScore,ci_low,-15.97
+RQ1,cohort_differences,variable=PSQ_OverallScore,ci_high,-7.03
+RQ1,cohort_differences,variable=PSQ_OverallScore,p,4.61e-7
+RQ1,cohort_differences,variable=PSQ_OverallScore,q,4.61e-7
+RQ1,cohort_differences_education,outcome=CVLT_6; analysis=Gymnasium only,n,174
+RQ1,cohort_differences_education,outcome=CVLT_6; analysis=Gymnasium only,estimate,-12.65
+RQ1,cohort_differences_education,outcome=CVLT_6; analysis=Gymnasium only,ci_low,-15.82
+RQ1,cohort_differences_education,outcome=CVLT_6; analysis=Gymnasium only,ci_high,-9.47
+RQ1,cohort_differences_education,outcome=PSQ_OverallScore; analysis=Gymnasium only,n,169
+RQ1,cohort_differences_education,outcome=PSQ_OverallScore; analysis=Gymnasium only,estimate,-13.10
+RQ1,cohort_differences_education,outcome=PSQ_OverallScore; analysis=Gymnasium only,ci_low,-18.06
+RQ1,cohort_differences_education,outcome=PSQ_OverallScore; analysis=Gymnasium only,ci_high,-8.13
+RQ2,within_cohort_blocks,sample=common; cohort=young; outcome=CVLT_6,n,146
+RQ2,within_cohort_blocks,sample=common; cohort=young; outcome=CVLT_6,wald,43.65
+RQ2,within_cohort_blocks,sample=common; cohort=young; outcome=CVLT_6,p,7.58e-9
+RQ2,within_cohort_blocks,sample=common; cohort=young; outcome=CVLT_6,r2,0.325
+RQ2,within_cohort_blocks,sample=common; cohort=older; outcome=CVLT_6,n,70
+RQ2,within_cohort_blocks,sample=common; cohort=older; outcome=CVLT_6,wald,5.59
+RQ2,within_cohort_blocks,sample=common; cohort=older; outcome=CVLT_6,p,0.232
+RQ2,within_cohort_blocks,sample=common; cohort=older; outcome=CVLT_6,r2,0.372
+RQ2,within_cohort_blocks,sample=outcome-specific; cohort=older; outcome=CVLT_6,n,73
+RQ2,within_cohort_blocks,sample=outcome-specific; cohort=older; outcome=CVLT_6,wald,10.07
+RQ2,within_cohort_blocks,sample=outcome-specific; cohort=older; outcome=CVLT_6,p,0.039
+RQ2,within_cohort_blocks,sample=outcome-specific; cohort=older; outcome=CVLT_6,delta_r2,0.121
+RQ2,within_cohort_coefficients,sample=common; cohort=young; predictor=RWT_8,estimate,0.280
+RQ2,within_cohort_coefficients,sample=common; cohort=young; predictor=RWT_8,ci_low,0.142
+RQ2,within_cohort_coefficients,sample=common; cohort=young; predictor=RWT_8,ci_high,0.419
+RQ2,within_cohort_coefficients,sample=common; cohort=young; predictor=RWT_8,p,0.000074
+RQ2,within_cohort_coefficients,sample=common; cohort=young; predictor=RWT_8,q,0.000296
+RQ2,within_cohort_coefficients,sample=common; cohort=young; predictor=TMT_5,estimate,-0.162
+RQ2,within_cohort_coefficients,sample=common; cohort=young; predictor=TMT_5,p,0.0267
+RQ2,within_cohort_coefficients,sample=common; cohort=young; predictor=TMT_5,q,0.0535
+RQ3,within_cohort_blocks,sample=common; cohort=young; outcome=PSQ_OverallScore,n,146
+RQ3,within_cohort_blocks,sample=common; cohort=young; outcome=PSQ_OverallScore,wald,37.25
+RQ3,within_cohort_blocks,sample=common; cohort=young; outcome=PSQ_OverallScore,p,1.60e-7
+RQ3,within_cohort_blocks,sample=common; cohort=young; outcome=PSQ_OverallScore,r2,0.245
+RQ3,within_cohort_blocks,sample=common; cohort=older; outcome=PSQ_OverallScore,n,70
+RQ3,within_cohort_blocks,sample=common; cohort=older; outcome=PSQ_OverallScore,wald,18.44
+RQ3,within_cohort_blocks,sample=common; cohort=older; outcome=PSQ_OverallScore,p,0.0010
+RQ3,within_cohort_blocks,sample=common; cohort=older; outcome=PSQ_OverallScore,r2,0.302
+RQ3,within_cohort_blocks,sample=outcome-specific; cohort=older; outcome=PSQ_OverallScore,n,71
+RQ3,within_cohort_blocks,sample=outcome-specific; cohort=older; outcome=PSQ_OverallScore,wald,18.91
+RQ3,within_cohort_blocks,sample=outcome-specific; cohort=older; outcome=PSQ_OverallScore,p,0.00082
+RQ3,within_cohort_blocks,sample=outcome-specific; cohort=older; outcome=PSQ_OverallScore,delta_r2,0.211
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=LOT_Optimism,estimate,-0.264
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=LOT_Optimism,ci_low,-0.474
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=LOT_Optimism,ci_high,-0.054
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=LOT_Optimism,q,0.0278
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=MSPSS_total,estimate,-0.203
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=MSPSS_total,ci_low,-0.355
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=MSPSS_total,ci_high,-0.051
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=MSPSS_total,q,0.0278
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=COPE_positiveReframing,estimate,-0.185
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=COPE_positiveReframing,ci_low,-0.342
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=COPE_positiveReframing,ci_high,-0.028
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=COPE_positiveReframing,q,0.0280
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=CERQ_Rumination,estimate,0.177
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=CERQ_Rumination,ci_low,0.004
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=CERQ_Rumination,ci_high,0.350
+RQ3,within_cohort_coefficients,sample=common; cohort=young; predictor=CERQ_Rumination,q,0.0453
+RQ3,within_cohort_coefficients,sample=common; cohort=older; predictor=LOT_Optimism,estimate,-0.359
+RQ3,within_cohort_coefficients,sample=common; cohort=older; predictor=LOT_Optimism,ci_low,-0.595
+RQ3,within_cohort_coefficients,sample=common; cohort=older; predictor=LOT_Optimism,ci_high,-0.123
+RQ3,within_cohort_coefficients,sample=common; cohort=older; predictor=LOT_Optimism,q,0.0114
+RQ3,within_cohort_coefficients,sample=common; cohort=older; predictor=CERQ_Rumination,estimate,0.243
+RQ3,within_cohort_coefficients,sample=common; cohort=older; predictor=CERQ_Rumination,ci_low,0.004
+RQ3,within_cohort_coefficients,sample=common; cohort=older; predictor=CERQ_Rumination,ci_high,0.482
+RQ3,within_cohort_coefficients,sample=common; cohort=older; predictor=CERQ_Rumination,p,0.0467
+RQ3,within_cohort_coefficients,sample=common; cohort=older; predictor=CERQ_Rumination,q,0.0935
+RQ4,slopes_between_outcomes,cohort=young; block=cognitive,p,0.000055
+RQ4,slopes_between_outcomes,cohort=older; block=cognitive,p,0.0104
+RQ4,slopes_between_outcomes,cohort=young; block=psychosocial,p,0.000053
+RQ4,slopes_between_outcomes,cohort=older; block=psychosocial,p,0.00738
+RQ4,slopes_between_cohorts,sample=common; outcome=CVLT_6; block=cognitive,p,0.771
+RQ4,slopes_between_cohorts,sample=common; outcome=PSQ_OverallScore; block=psychosocial,p,0.333
+RQ4,slopes_between_cohorts,sample=common; outcome=CVLT_6; block=psychosocial,p,0.701
+RQ4,slopes_between_cohorts,sample=common; outcome=PSQ_OverallScore; block=cognitive,p,0.329
+RQ4,within_cohort_cross_blocks,cohort=young; outcome=CVLT_6; role=cross,p,0.197
+RQ4,within_cohort_cross_blocks,cohort=young; outcome=PSQ_OverallScore; role=cross,p,0.756
+RQ4,within_cohort_cross_blocks,cohort=older; outcome=CVLT_6; role=cross,p,0.641
+RQ4,within_cohort_cross_blocks,cohort=older; outcome=PSQ_OverallScore; role=cross,p,0.369
+RQ5,attenuation,outcome=CVLT_6; added=none,n,216
+RQ5,attenuation,outcome=CVLT_6; added=none,estimate,-11.45
+RQ5,attenuation,outcome=CVLT_6; added=none,ci_low,-14.13
+RQ5,attenuation,outcome=CVLT_6; added=none,ci_high,-8.76
+RQ5,attenuation,outcome=CVLT_6; added=target block,estimate,-7.75
+RQ5,attenuation,outcome=CVLT_6; added=target block,ci_low,-10.93
+RQ5,attenuation,outcome=CVLT_6; added=target block,ci_high,-4.57
+RQ5,attenuation,outcome=CVLT_6; added=target block,attenuation_pct,32.3
+RQ5,attenuation,outcome=CVLT_6; added=target block,attenuation_ci_low,13.95
+RQ5,attenuation,outcome=CVLT_6; added=target block,attenuation_ci_high,53.54
+RQ5,attenuation,outcome=PSQ_OverallScore; added=none,estimate,-11.32
+RQ5,attenuation,outcome=PSQ_OverallScore; added=none,ci_low,-15.84
+RQ5,attenuation,outcome=PSQ_OverallScore; added=none,ci_high,-6.80
+RQ5,attenuation,outcome=PSQ_OverallScore; added=target block,estimate,-8.97
+RQ5,attenuation,outcome=PSQ_OverallScore; added=target block,ci_low,-12.98
+RQ5,attenuation,outcome=PSQ_OverallScore; added=target block,ci_high,-4.97
+RQ5,attenuation,outcome=PSQ_OverallScore; added=target block,attenuation_pct,20.7
+RQ5,attenuation,outcome=PSQ_OverallScore; added=target block,attenuation_ci_low,-1.33
+RQ5,attenuation,outcome=PSQ_OverallScore; added=target block,attenuation_ci_high,41.10

@@ -1,0 +1,10 @@
+sample,n,n_young,n_older
+Records in the demographic file,227,,
+In one of the two cohorts,226,152,74
+With classifiable education,225,151,74
+Verbal learning,224,151,73
+Perceived stress,218,146,72
+Verbal learning and cognitive block,224,151,73
+Perceived stress and psychosocial block,217,146,71
+"Common sample (both outcomes, both blocks)",216,146,70
+Common sample with lifestyle covariates,215,145,70

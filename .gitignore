@@ -1,0 +1,8 @@
+# LEMON participant data: fetched by scripts/00_get_data.py, not redistributed here
+data/raw/
+data/derived/
+
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
