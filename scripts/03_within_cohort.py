@@ -46,6 +46,7 @@ def main():
                                "r2": full.rsquared, "delta_r2": full.rsquared - base.rsquared})
     coefficients = add_fdr(pd.DataFrame(coefficients), by=["sample", "cohort", "block"])
     save_table(coefficients, "within_cohort_coefficients")
+    blocks = add_fdr(pd.DataFrame(blocks), by=["sample"])
     save_table(blocks, "within_cohort_blocks")
 
     # Both blocks in the same model.
@@ -62,7 +63,7 @@ def main():
                              "r2": model.rsquared})
     save_table(rows, "within_cohort_cross_blocks")
 
-    for b in blocks:
+    for _, b in blocks.iterrows():
         print(f"{b['sample']:16s} {b['cohort']:5s} {b['block']:12s} -> {b['outcome']:16s} "
               f"n = {b['n']:3d}, Wald({b['df']}) = {b['wald']:.2f}, p = {b['p']:.3g}")
 

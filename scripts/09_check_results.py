@@ -1,8 +1,11 @@
-"""Compare the result tables with the numbers reported in the first manuscript draft.
+"""Compare the result tables with the numbers written in the texts.
 
-reference/manuscript_values.csv was transcribed by hand from the draft of 24 December
-2026. It must never be regenerated from the result tables, or the comparison would be
-circular. A value passes if the result rounds to the printed number.
+reference/manuscript_values.csv  first manuscript draft (24 December 2026), RQ1 to RQ5
+reference/text_values.csv        numbers added later to the README and the manuscript
+
+Both files were typed by hand from the texts. They must never be regenerated from the
+result tables, or the comparison would be circular. A value passes if the result rounds
+to the printed number.
 """
 import csv
 import sys
@@ -15,7 +18,7 @@ from common import ROOT, TABLES
 
 def look_up(table, where, column):
     rows = table
-    for condition in where.split("; "):
+    for condition in filter(None, where.split("; ")):
         name, value = condition.split("=", 1)
         rows = rows[rows[name] == value]
     if len(rows) != 1:
@@ -28,8 +31,8 @@ def half_unit(printed):
     return float(Decimal(5).scaleb(Decimal(printed).as_tuple().exponent - 1))
 
 
-def main():
-    with open(ROOT / "reference" / "manuscript_values.csv", newline="", encoding="utf-8") as f:
+def check(filename, label):
+    with open(ROOT / "reference" / filename, newline="", encoding="utf-8") as f:
         expected = list(csv.DictReader(f))
 
     tables, failures = {}, 0
@@ -42,9 +45,14 @@ def main():
         if abs(value - float(printed)) > half_unit(printed) * 1.0001:
             failures += 1
             print(f"DIFFERS  {name} | {row['where']} | {row['column']}: "
-                  f"manuscript {printed}, result {value:.6g}")
+                  f"text {printed}, result {value:.6g}")
+    print(f"{len(expected) - failures} of {len(expected)} {label} reproduced")
+    return failures
 
-    print(f"{len(expected) - failures} of {len(expected)} manuscript values reproduced")
+
+def main():
+    failures = check("manuscript_values.csv", "manuscript values")
+    failures += check("text_values.csv", "values added later")
     if failures:
         sys.exit(1)
 

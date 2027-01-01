@@ -9,7 +9,7 @@ the block test depends on which cases are included.
 Increment in R2 for each target block, with bootstrap intervals.
 
 Outputs: lifestyle_models.csv, lifestyle_attenuation.csv, older_cognitive_influence.csv,
-older_cognitive_leave_one_out.csv, delta_r2.csv
+older_cognitive_leave_one_out.csv, older_cognitive_summary.csv, delta_r2.csv
 """
 import numpy as np
 import pandas as pd
@@ -128,6 +128,10 @@ def main():
     influence, leave_one_out = older_cognitive_stability(data)
     save_table(influence, "older_cognitive_influence")
     save_table(leave_one_out, "older_cognitive_leave_one_out")
+    below = int((leave_one_out["p"] < 0.05).sum())
+    save_table([{"refits": len(leave_one_out), "p_below_05": below,
+                 "p_above_05": len(leave_one_out) - below, "p_min": leave_one_out["p"].min(),
+                 "p_max": leave_one_out["p"].max()}], "older_cognitive_summary")
     save_table(delta_r2(data), "delta_r2")
 
     for r in attenuation:
@@ -135,8 +139,8 @@ def main():
             print(f"{r['outcome']:16s} with lifestyle covariates: {r['estimate']:.2f} "
                   f"[{r['ci_low']:.2f}, {r['ci_high']:.2f}], n = {r['n']}")
     print(f"Older cognitive block, leave-one-out: p from {leave_one_out['p'].min():.3f} to "
-          f"{leave_one_out['p'].max():.3f}; below .05 in {(leave_one_out['p'] < .05).sum()} of "
-          f"{len(leave_one_out)} refits")
+          f"{leave_one_out['p'].max():.3f}; below .05 in {below} refits and above it in "
+          f"{len(leave_one_out) - below}")
 
 
 if __name__ == "__main__":

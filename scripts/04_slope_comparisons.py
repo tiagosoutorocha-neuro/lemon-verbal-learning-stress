@@ -2,13 +2,14 @@
 
 Between outcomes: verbal learning and perceived stress are stacked, two rows per
 person, and every term interacts with the outcome. Standard errors are clustered by
-participant.
+participant. Which slopes count as different depends on the direction in which stress
+is scored, so the test is repeated with the stress score reversed (higher = less stress).
 
 Between cohorts: older x predictor interactions, with variables standardised within
 cohort.
 
 Outputs: slopes_between_outcomes.csv, slopes_between_outcomes_coefficients.csv,
-slopes_between_cohorts.csv, slopes_between_cohorts_coefficients.csv
+slopes_between_outcomes_reversed.csv, slopes_between_cohorts.csv, slopes_between_cohorts_coefficients.csv
 """
 import pandas as pd
 import statsmodels.formula.api as smf
@@ -20,13 +21,13 @@ from common import (BLOCKS, COGNITIVE, COVARIATE_TERMS, COVARIATES, LEARNING, PS
 PREDICTORS = COGNITIVE + PSYCHOSOCIAL
 
 
-def between_outcomes(common):
+def between_outcomes(common, direction=1):
     tests, coefficients = [], []
     for cohort in ["young", "older"]:
         sample = add_zscores(common[common["cohort"] == cohort], [LEARNING, STRESS] + PREDICTORS)
         stacked = pd.concat([
             sample.assign(stress=0, y=sample["z_" + LEARNING]),
-            sample.assign(stress=1, y=sample["z_" + STRESS]),
+            sample.assign(stress=1, y=direction * sample["z_" + STRESS]),
         ], ignore_index=True)
         terms = ["z_" + p for p in PREDICTORS] + COVARIATE_TERMS
         model = smf.ols("y ~ stress * (" + " + ".join(terms) + ")", stacked).fit(
@@ -75,6 +76,11 @@ def main():
     save_table(coefficients, "slopes_between_outcomes_coefficients")
     for t in tests:
         print(f"learning vs stress, {t['cohort']:5s} {t['block']:12s}: p = {t['p']:.3g}")
+
+    reversed_tests, _ = between_outcomes(common, direction=-1)
+    save_table(reversed_tests, "slopes_between_outcomes_reversed")
+    for t in reversed_tests:
+        print(f"  stress reversed, {t['cohort']:5s} {t['block']:12s}: p = {t['p']:.3g}")
 
     tests, coefficients = between_cohorts(data, common)
     save_table(tests, "slopes_between_cohorts")

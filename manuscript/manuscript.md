@@ -26,7 +26,9 @@ mainly through phonemic fluency (β = 0.280, q < .001). The psychosocial block w
 perceived stress in young (Wald = 37.25, p < .001) and older adults (Wald = 18.44, p = .001), and
 optimism was the most consistent individual correlate. Evidence for the cognitive block in older
 adults depended on case selection (p = .039 with n = 73; p = .232 with n = 70). Slopes differed
-between outcomes within each cohort, but no moderation by cohort was detected.
+between outcomes in young adults. In older adults this held for the psychosocial block, while the result
+for the cognitive block depended on the direction in which stress was scored. No moderation by cohort was
+detected.
 No partial correlation between verbal learning and perceived stress was detected in young (r = .02) or
 older adults (r = .11).
 
@@ -39,7 +41,28 @@ MPI-LEMON
 
 ## Introduction
 
-[To be written.]
+Two differences between young and older adults are often reported. Older adults recall fewer words in
+list-learning tests, including in samples with age ranges close to the present ones (Lehmann et al., 2013
+(not read in full)). They also tend to report less stress. In a survey of about 1.5 million people in the
+United States, about 47% of those aged 20-30 and 21% of those aged 70-80 reported stress on the previous
+day. None of the characteristics examined, employment included, accounted for the decline (Stone et al.,
+2017).
+
+How the two outcomes relate to each other is less clear. In a population sample from Brno, perceived
+stress went along with lower cognitive performance mainly in men aged 65 and over (Novotný et al., 2024).
+In a middle-aged Swedish sample, people with lasting stress rated their memory as worse, but did not
+differ from others in objective memory performance over ten years (Rönnlund et al., 2013 (not read in
+full)).
+
+Two problems make such findings hard to compare. First, learning is measured by performance and stress by
+self-report, and the two types of measure correlate weakly even when they target the same construct (Dang
+et al., 2020). Second, a pattern is often called specific because one association is significant and
+another is not, although that contrast is not itself a test of their difference (Gelman & Stern, 2006
+(not read in full)).
+
+This study examines verbal learning and perceived stress in the same people. It tests directly whether
+their cognitive and psychosocial correlates differ between the two outcomes and between the two age
+cohorts.
 
 The study addressed six questions:
 
@@ -50,6 +73,9 @@ The study addressed six questions:
 5. How much do the predictor blocks attenuate the mean differences between cohorts?
 6. How are the predictors and outcomes linked to each other when all are considered together, and are
    verbal learning and perceived stress directly linked?
+
+Questions 1 to 4 are the main ones, and questions 5 and 6 are complementary. This priority was set after
+the analyses were run.
 
 ## Methods
 
@@ -64,7 +90,8 @@ questionnaires were used. The analysis was exploratory and was not preregistered
 
 The demographic file has 227 records, with age given in five-year bands. The young cohort comprised
 the bands from 20-25 to 30-35 (n = 152) and the older cohort the bands from 55-60 to 75-80 (n = 74).
-One participant in the 35-40 band was excluded. One young participant had no classifiable education
+One participant in the 35-40 band belongs to neither cohort and was excluded. A sensitivity analysis
+counted this person as young. One young participant had no classifiable education
 and was left out of the adjusted models. Table 1 describes the two cohorts.
 
 **Table 1.** Sample characteristics
@@ -86,7 +113,8 @@ should not be read as recognition or delayed memory.
 
 Perceived stress was the overall score of the 20-item Perceived Stress Questionnaire (Levenstein et
 al., 1993; Fliege et al., 2001), which refers to the last two years. Higher scores indicate more
-perceived stress. It is not a clinical diagnosis.
+perceived stress. It is not a clinical diagnosis. The subscales for worries, tension, joy and demands were
+analysed separately to describe the cohort difference.
 
 ### Predictors and covariates
 
@@ -119,7 +147,10 @@ block. Models with both blocks tested whether the block from the other domain ad
 of each outcome.
 
 *Slopes between outcomes* were compared by stacking the two standardised outcomes, with interactions
-between outcome and all other terms and standard errors clustered by participant. *Slopes between
+between outcome and all other terms and standard errors clustered by participant. These models included both blocks. Because the test
+compares signed coefficients, its result depends on the direction in which stress is scored. It was
+therefore repeated with the stress score reversed, and slopes were considered different only when both
+versions agreed. *Slopes between
 cohorts* were compared with cohort-by-predictor interactions.
 
 *Attenuation* was the percent change of the cohort coefficient after adding a predictor block.
@@ -140,7 +171,9 @@ smoking, AUDIT score and the urine drug screen as covariates (n = 215) and, for 
 older adults, left out one participant at a time.
 
 Individual coefficients were corrected with the Benjamini-Hochberg procedure within each block and
-cohort (q values). Block tests were not corrected. Analyses were run in Python 3.11 with statsmodels.
+cohort (q values). The correction was also applied to the four block tests of
+each sample and to the four stress subscales. The smallest partial correlation detectable with 80% power
+at an uncorrected .05 level was .24 in young and .36 in older adults. Analyses were run in Python 3.11 with statsmodels.
 
 ## Results
 
@@ -154,7 +187,12 @@ The cohorts differed strongly in education. In participants with Gymnasium educa
 differences were still present for verbal learning (-12.65; 95% CI -15.82 to -9.47; n = 174) and
 perceived stress (-13.10; 95% CI -18.06 to -8.13; n = 169). With smoking, AUDIT and the drug screen as
 additional covariates, they were -11.39 (95% CI -14.16 to -8.63) and -8.80 (95% CI -13.35 to -4.25),
-respectively (n = 215).
+respectively (n = 215). With the participant in the 35-40 band counted as young, they were -11.57 and
+-11.48.
+
+The difference in perceived stress was present for demands (-15.34; 95% CI -21.16 to -9.53), tension
+(-13.42; 95% CI -19.07 to -7.76) and worries (-13.17; 95% CI -18.47 to -7.86), all with q < .001. It was
+not clear for joy (4.06; 95% CI -1.62 to 9.75; q = .161).
 
 ![Figure 1](../results/figures/figure_1.png)
 
@@ -172,7 +210,8 @@ In older adults the evidence was inconclusive (Table 2). The block was not signi
 sample (n = 70; p = .232) and was significant in the larger sample that did not require psychosocial
 data (n = 73; p = .039). The difference comes from three participants. When one participant at a time
 was left out of the larger sample, p values ranged from .012 to .178 and exceeded .05 in 15 of 73
-refits (Figure S1). No individual predictor passed correction in either sample.
+refits (Figure S1). No individual predictor passed correction in either sample. All block tests
+other than this one had q < .002.
 
 **Table 2.** Tests of the target blocks within each cohort
 
@@ -209,8 +248,10 @@ education and age within cohort. Filled symbols: q < .05.
 
 ### Comparison of slopes
 
-Within both cohorts, slopes differed between the two outcomes, for the cognitive block (young
-p < .001; older p = .010) and for the psychosocial block (young p < .001; older p = .007).
+In young adults, slopes differed between the two outcomes for both blocks (p < .001 in both scoring
+directions). In older adults, they differed for the psychosocial block (p = .007 with stress as scored;
+p = .039 reversed). For the cognitive block in older adults the result depended on scoring (p = .010 as
+scored; p = .640 reversed), so a difference was not established.
 
 No difference between cohorts was detected in the slopes of the cognitive block for verbal learning
 (p = .771) or of the psychosocial block for perceived stress (p = .333). The same held for the
@@ -265,12 +306,24 @@ design still prevent reading them as effects of age alone.
 
 Within cohorts, phonemic fluency was the clearest correlate of verbal learning in young adults. The
 psychosocial block was associated with perceived stress in both cohorts, and optimism was its most
-consistent component. The formal comparisons showed that the slopes differ between the two outcomes.
+consistent component. The formal comparisons showed that the slopes differ between the two outcomes in young adults and, for the
+psychosocial block, in older adults. Some of this specificity may come from the measures: learning and the
+cognitive tests are performance tasks, and stress and the psychosocial scales are self-reports.
 They gave no evidence that the associations differ in strength between young and older adults. The
 partial correlation between verbal learning and perceived stress was close to zero in young adults and
 small in older adults, where the interval is also compatible with a moderate link. The lack of
 detectable associations across domains is therefore not evidence that cognition and emotion are
 independent.
+
+The lower stress of older adults was seen in demands, tension and worries, and not clearly in joy. Leaving
+work could contribute to this. In British civil servants, mental health improved in the first three years
+after retirement, more so after demanding jobs (Fleischmann et al., 2020). In the United States survey,
+however, employment did not explain the decline of stress with age (Stone et al., 2017). Employment was
+not examined here.
+
+Phonemic fluency should not be read as a pure measure of executive function or verbal ability. In a study
+of healthy adults and patients, processing speed was the best predictor of fluency (McDowd et al., 2011
+(not read in full)).
 
 About a third of the cohort difference in verbal learning was accounted for, statistically, by the
 four cognitive measures. This does not show that these abilities cause the difference, and a
@@ -291,7 +344,8 @@ and limited power for interactions. Education was very unbalanced between cohort
 adjustment nor restriction removes residual confounding by education, socioeconomic background or
 birth cohort. Age was available only in five-year bands. Complete-case analysis may introduce
 selection, as the result for the cognitive block in older adults illustrates. Aggregate scores were
-used, so reliability and measurement invariance across age could not be assessed. Information on
+used, so reliability and measurement invariance across age could not be assessed. Predictors and outcomes of the same domain also share a
+type of measure, which can inflate their associations. Information on
 medication was not available in a structured form, and clinical diagnoses recorded as free text were
 not used. Participants were relatively healthy volunteers from Leipzig, which limits generalisation to
 clinical groups, other countries and other educational backgrounds. The analysis was exploratory, and
@@ -306,7 +360,8 @@ mechanisms or changes that occur with aging.
 ## Data and code availability
 
 The MPI-LEMON data are publicly available (Babayan et al., 2019). The code that reproduces all
-results, tables and figures is available at [repository link].
+results, tables and figures is available at
+https://github.com/tiagosoutorocha-neuro/lemon-verbal-learning-stress.
 
 ## References
 
@@ -318,6 +373,13 @@ Carver, C. S. (1997). You want to measure coping but your protocol's too long: C
 *International Journal of Behavioral Medicine, 4*(1), 92-100.
 https://doi.org/10.1207/s15327558ijbm0401_6
 
+Dang, J., King, K. M., & Inzlicht, M. (2020). Why are self-report and behavioral measures weakly
+correlated? *Trends in Cognitive Sciences, 24*(4), 267-269. https://doi.org/10.1016/j.tics.2020.01.007
+
+Fleischmann, M., Xue, B., & Head, J. (2020). Mental health before and after retirement: Assessing the
+relevance of psychosocial working conditions: The Whitehall II prospective study of British civil
+servants. *The Journals of Gerontology: Series B, 75*(2), 403-413. https://doi.org/10.1093/geronb/gbz042
+
 Fliege, H., Rose, M., Arck, P., Levenstein, S., & Klapp, B. F. (2001). Validierung des "Perceived
 Stress Questionnaire" (PSQ) an einer deutschen Stichprobe. *Diagnostica, 47*(3), 142-152.
 https://doi.org/10.1026//0012-1924.47.3.142
@@ -325,6 +387,10 @@ https://doi.org/10.1026//0012-1924.47.3.142
 Garnefski, N., Kraaij, V., & Spinhoven, P. (2001). Negative life events, cognitive emotion regulation
 and emotional problems. *Personality and Individual Differences, 30*(8), 1311-1327.
 https://doi.org/10.1016/S0191-8869(00)00113-6
+
+Gelman, A., & Stern, H. (2006). The difference between "significant" and "not significant" is not itself
+statistically significant. *The American Statistician, 60*(4), 328-331.
+https://doi.org/10.1198/000313006X152649
 
 Glaesmer, H., Hoyer, J., Klotsche, J., & Herzberg, P. Y. (2008). Die deutsche Version des
 Life-Orientation-Tests (LOT-R) zum dispositionellen Optimismus und Pessimismus. *Zeitschrift für
@@ -334,6 +400,10 @@ Knoll, N., Rieckmann, N., & Schwarzer, R. (2005). Coping as a mediator between p
 outcomes: A longitudinal study with cataract surgery patients. *European Journal of Personality,
 19*(3), 229-247. https://doi.org/10.1002/per.546
 
+Lehmann, C. A., Marks, A. D. G., & Hanstock, T. L. (2013). Age and synchrony effects in performance on the
+Rey Auditory Verbal Learning Test. *International Psychogeriatrics, 25*(4), 657-665.
+https://doi.org/10.1017/S1041610212002013
+
 Levenstein, S., Prantera, C., Varvo, V., Scribano, M. L., Berto, E., Luzi, C., & Andreoli, A. (1993).
 Development of the Perceived Stress Questionnaire: A new tool for psychosomatic research. *Journal of
 Psychosomatic Research, 37*(1), 19-32. https://doi.org/10.1016/0022-3999(93)90120-5
@@ -342,10 +412,26 @@ Loch, N., Hiller, W., & Witthöft, M. (2011). Der Cognitive Emotion Regulation Q
 Erste teststatistische Überprüfung einer deutschen Adaption. *Zeitschrift für Klinische Psychologie
 und Psychotherapie, 40*(2), 94-106. https://doi.org/10.1026/1616-3443/a000079
 
+McDowd, J., Hoffman, L., Rozek, E., Lyons, K. E., Pahwa, R., Burns, J., & Kemper, S. (2011). Understanding
+verbal fluency in healthy aging, Alzheimer's disease, and Parkinson's disease. *Neuropsychology, 25*(2),
+210-225. https://doi.org/10.1037/a0021531
+
+Novotný, J. S., Srt, L., & Stokin, G. B. (2024). Emotion regulation shows an age- and sex-specific
+moderating effect on the relationship between chronic stress and cognitive performance. *Scientific
+Reports, 14*, 3028. https://doi.org/10.1038/s41598-024-52756-3
+
+Rönnlund, M., Sundström, A., Sörman, D. E., & Nilsson, L.-G. (2013). Effects of perceived long-term stress
+on subjective and objective aspects of memory and cognitive functioning in a middle-aged population-based
+sample. *The Journal of Genetic Psychology, 174*(1), 25-41. https://doi.org/10.1080/00221325.2011.635725
+
 Scheier, M. F., Carver, C. S., & Bridges, M. W. (1994). Distinguishing optimism from neuroticism (and
 trait anxiety, self-mastery, and self-esteem): A reevaluation of the Life Orientation Test. *Journal
 of Personality and Social Psychology, 67*(6), 1063-1078.
 https://doi.org/10.1037/0022-3514.67.6.1063
+
+Stone, A. A., Schneider, S., & Broderick, J. E. (2017). Psychological stress declines rapidly from age 50
+in the United States: Yet another well-being paradox. *Journal of Psychosomatic Research, 103*, 22-28.
+https://doi.org/10.1016/j.jpsychores.2017.09.016
 
 Zimet, G. D., Dahlem, N. W., Zimet, S. G., & Farley, G. K. (1988). The Multidimensional Scale of
 Perceived Social Support. *Journal of Personality Assessment, 52*(1), 30-41.

@@ -3,12 +3,12 @@
 Model: y ~ older + female + education + age_within, OLS with HC3 standard errors.
 
 Outputs: sample_characteristics.csv, cohort_differences.csv,
-cohort_differences_education.csv
+cohort_differences_education.csv, cohort_differences_band.csv
 """
 import pandas as pd
 
-from common import (COGNITIVE, COVARIATE_TERMS, COVARIATES, LABELS, LEARNING, PSYCHOSOCIAL, STRESS,
-                    add_fdr, coefficient, load_analysis_data, ols, save_table)
+from common import (COGNITIVE, COVARIATE_TERMS, COVARIATES, DERIVED, LABELS, LEARNING, PSYCHOSOCIAL,
+                    STRESS, STRESS_SCALES, add_fdr, coefficient, load_analysis_data, ols, save_table)
 
 # Four further cognitive tests are included for context. They are part of the
 # cognitive family when q values are computed.
@@ -17,6 +17,7 @@ FAMILIES = {
     "cognitive": COGNITIVE + OTHER_COGNITIVE,
     "psychosocial": PSYCHOSOCIAL,
     "outcomes": [LEARNING, STRESS],
+    "stress subscales": STRESS_SCALES,
 }
 
 
@@ -71,7 +72,13 @@ def main():
                                          ["female", "age_within"])})
     save_table(rows, "cohort_differences_education")
 
-    for _, r in differences[differences["family"] == "outcomes"].iterrows():
+    # The record in the 35-40 band belongs to neither cohort. Here it is added to the young cohort.
+    extra = pd.read_csv(DERIVED / "band_35_40.csv").assign(older=0)
+    widened = pd.concat([data, extra], ignore_index=True)
+    save_table([{"outcome": outcome, **cohort_difference(widened, outcome, COVARIATE_TERMS, COVARIATES)}
+                for outcome in [LEARNING, STRESS]], "cohort_differences_band")
+
+    for _, r in differences[differences["family"].isin(["outcomes", "stress subscales"])].iterrows():
         print(f"{r['label']}: {r['estimate']:.2f} [{r['ci_low']:.2f}, {r['ci_high']:.2f}], n = {r['n']}")
 
 

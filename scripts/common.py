@@ -17,6 +17,7 @@ LEARNING = "CVLT_6"
 STRESS = "PSQ_OverallScore"
 COGNITIVE = ["RWT_8", "RWT_20", "TMT_5", "TAP_WM_6"]
 PSYCHOSOCIAL = ["LOT_Optimism", "MSPSS_total", "COPE_positiveReframing", "CERQ_Rumination"]
+STRESS_SCALES = ["PSQ_Worries", "PSQ_Tension", "PSQ_Joy", "PSQ_Demands"]
 BLOCKS = {"cognitive": COGNITIVE, "psychosocial": PSYCHOSOCIAL}
 
 # Each outcome has a target block (same domain) and a cross block.
@@ -31,6 +32,10 @@ LIFESTYLE_TERMS = ["C(smoking)", "AUDIT", "drug_positive"]
 LABELS = {
     "CVLT_6": "Verbal learning (CVLT trials 1-5)",
     "PSQ_OverallScore": "Perceived stress (PSQ)",
+    "PSQ_Worries": "Worries (PSQ)",
+    "PSQ_Tension": "Tension (PSQ)",
+    "PSQ_Joy": "Joy (PSQ)",
+    "PSQ_Demands": "Demands (PSQ)",
     "RWT_8": "Phonemic fluency",
     "RWT_20": "Semantic fluency",
     "TMT_5": "Trail Making B (time)",

@@ -7,7 +7,8 @@ cognitive tests, questionnaires and demographic data. No EEG or MRI data are ana
 **Contents:** [Main question](#main-question) · [Short answer](#short-answer) ·
 [Participants and measures](#participants-and-measures) · [Results](#results) ·
 [Limitations](#limitations) · [Conclusion](#conclusion) · [Reproduce the study](#reproduce-the-study) ·
-[Files](#files)
+[Files](#files) ·
+[Author and citation](#author-and-citation)
 
 ## Main question
 
@@ -16,12 +17,19 @@ outcomes associated with the same personal characteristics?**
 
 | | Research question | Sub-questions |
 |---|---|---|
-| **RQ1** | Do the age groups differ in the two outcomes? | **1a** Verbal learning. **1b** Perceived stress. |
+| **RQ1** | Do the age groups differ in the two outcomes? | **1a** Verbal learning. **1b** Perceived stress. **1c** Which aspects of stress? |
 | **RQ2** | Which cognitive abilities go along with verbal learning? | **2a** In young adults. **2b** In older adults. |
 | **RQ3** | Which psychosocial characteristics go along with perceived stress? | **3a** In young adults. **3b** In older adults. |
 | **RQ4** | Are the association patterns specific? | **4a** Do they differ between the two outcomes? **4b** Do they differ between age groups? **4c** Does each set of predictors add information about the other outcome? |
 | **RQ5** | How much of the age-group difference shrinks when the predictors are taken into account? | **5a** Verbal learning. **5b** Perceived stress. |
 | **RQ6** | How are all the measures connected to each other? | **6a** Which direct links appear within each age group? **6b** Are learning and stress directly linked? **6c** Do the main links differ between age groups? |
+
+RQ1 to RQ4 are the main questions. RQ5 and RQ6 are complementary. This order was set after the analyses
+were run, so all results should be read as exploratory.
+
+**What the study adds.** Age differences in word learning and in stress are already known. Here both are
+examined in the same people, and the study tests directly whether the associations differ between
+outcomes and between age groups, instead of only noting which results are significant.
 
 ## Short answer
 
@@ -29,12 +37,13 @@ outcomes associated with the same personal characteristics?**
 |---|---|
 | **1a** | Yes. Older adults recalled 11.6 fewer words. |
 | **1b** | Yes. Older adults reported 11.5 points less stress. |
+| **1c** | Fewer demands, less tension and fewer worries. No clear difference in joy. |
 | **2a** | The cognitive tests as a set, and phonemic fluency in particular. |
 | **2b** | Inconclusive. The result changes with the people included. |
 | **3a** | Optimism, social support and positive reframing (less stress), rumination (more stress). |
 | **3b** | The psychosocial set as a whole, and optimism in particular (less stress). |
-| **4a** | Yes, in both age groups. |
-| **4b** | No difference detected, with wide uncertainty. |
+| **4a** | Yes in young adults. In older adults, only the psychosocial pattern clearly differs. |
+| **4b** | No difference detected, with wide uncertainty in the older group. |
 | **4c** | No added information detected. |
 | **5a** | By about a third (32%). |
 | **5b** | By about a fifth (21%), but the interval includes zero. |
@@ -78,8 +87,17 @@ brackets hold 95% confidence intervals. Coding details are in [`docs/codebook.md
 - **1a. Verbal learning: yes.** Older adults recalled 11.6 fewer words [-14.2, -8.9].
 - **1b. Perceived stress: yes.** Older adults scored 11.5 points lower [-16.0, -7.0].
 
-Both differences remained among people with the highest school education (Gymnasium) and after adding
-smoking, alcohol use and a drug screen. The groups still overlap: many older adults recalled more
+- **1c. Aspects of stress.** The questionnaire has four parts. Older adults scored lower on demands (-15.3
+  [-21.2, -9.5]), tension (-13.4 [-19.1, -7.8]) and worries (-13.2 [-18.5, -7.9]). For joy the difference
+  was not clear (+4.1 [-1.6, 9.8]).
+
+Fewer work demands after retirement could be part of the reason, but this study did not examine
+employment. In a [large US survey](https://doi.org/10.1016/j.jpsychores.2017.09.016), stress also fell
+from about age 50, and employment did not explain the fall.
+
+Both main differences remained among people with the highest school education (Gymnasium) and after adding
+smoking, alcohol use and a drug screen. They were practically the same when the one person in the 35-40
+band, who belongs to neither group, was counted as young. The groups still overlap: many older adults recalled more
 words than many young adults.
 
 ### RQ2. Which cognitive abilities go along with verbal learning?
@@ -116,8 +134,19 @@ See panel b of the figure under RQ2.
 
 ### RQ4. Are the patterns specific?
 
-- **4a. Between outcomes: yes.** The cognitive tests related differently to learning and to stress
-  (young p < .001, older p = .010), and so did the psychosocial scales (young p < .001, older p = .007).
+- **4a. Between outcomes: yes in young adults, partly in older adults.** This test compares associations
+  with their sign, so the answer can depend on whether a high stress score means more or less stress. It
+  was therefore run in both directions, and a difference counts only if it appears in both:
+
+  | Group | Predictors | p, high score = more stress | p, high score = less stress | Differs? |
+  |---|---|---|---|---|
+  | Young | Cognitive | < .001 | < .001 | Yes |
+  | Young | Psychosocial | < .001 | < .001 | Yes |
+  | Older | Cognitive | .010 | .640 | Not established |
+  | Older | Psychosocial | .007 | .039 | Yes |
+
+  Part of this difference may come from the type of measure. Learning and the cognitive tests are
+  performance tasks, while stress and the psychosocial scales are questionnaires.
 - **4b. Between age groups: no difference detected.** This holds for the cognitive tests and learning
   (p = .771) and for the psychosocial scales and stress (p = .333). Uncertainty is large in the older
   group, so this does not show that the patterns are equal.
@@ -126,6 +155,7 @@ See panel b of the figure under RQ2.
   p = .756, older p = .369).
 
 Tables: [`slopes_between_outcomes.csv`](results/tables/slopes_between_outcomes.csv),
+[`slopes_between_outcomes_reversed.csv`](results/tables/slopes_between_outcomes_reversed.csv),
 [`slopes_between_cohorts.csv`](results/tables/slopes_between_cohorts.csv),
 [`within_cohort_cross_blocks.csv`](results/tables/within_cohort_cross_blocks.csv).
 
@@ -142,7 +172,7 @@ to zero, the smaller the difference that is left.
   21% less [-1%, 41%]. The interval includes zero, so this is uncertain.
 
 These percentages describe a change in a statistical model. They do not show that the predictors cause
-the age-group difference.
+the age-group difference, and they are not the share of aging that is explained.
 
 ### RQ6. How are all the measures connected?
 
@@ -164,6 +194,10 @@ direction and do not mean cause.
 - **6c. Between age groups: no difference detected.** All nine intervals for the difference between
   groups include zero.
 
+The links between the predictors and the two outcomes use the same data as RQ2 and RQ3, so they are not
+independent confirmation. What the network adds is the direct link between learning and stress (6b) and
+the links among the predictors.
+
 The older network has fewer lines partly because the group is half the size, so the two drawings should
 not be compared by counting lines. Optimism and stress in older adults is an example: the link is of
 similar size (r = -.32) but does not pass correction for 45 pairs, while it does in RQ3, where four
@@ -176,10 +210,15 @@ Tables: [`network_edges.csv`](results/tables/network_edges.csv),
 
 - **One point in time.** The study compares different people of different ages. It cannot show change
   with aging, nor cause and effect.
-- **Small older group.** With 70 to 74 people, weak and moderate associations are easily missed. "Not
-  detected" does not mean "absent".
+- **Small older group.** With 70 people, only correlations of about .36 or more are detected with 80%
+  power, before correction for several tests (.24 in young adults). "Not detected" does not mean
+  "absent".
+- **Two types of measure.** Questionnaires tend to go together with questionnaires, and performance tasks
+  with performance tasks. Part of the specific patterns may reflect this and not a real separation between
+  cognition and emotion.
 - **Education.** 55% of the older adults had less than Gymnasium education, against 6% of the young.
-  Adjustment cannot fully separate education and generation from age.
+  The differences remained among people with Gymnasium education only, but schooling and generation still
+  cannot be fully separated from age.
 - **An unstable result.** The cognitive result in older adults (2b) depends on who is included.
 - **Exploratory analysis.** The study was not preregistered and runs many tests. The findings need
   confirmation in another sample.
@@ -193,7 +232,10 @@ Tables: [`network_edges.csv`](results/tables/network_edges.csv),
 **Younger and older adults differed in both outcomes, and the two outcomes were associated with partly
 different characteristics.** Older adults recalled fewer words and reported less stress. Verbal learning
 went along mainly with phonemic fluency, with clear evidence only in young adults. Perceived stress went
-along with psychosocial characteristics in both groups, above all with optimism.
+along with psychosocial characteristics in both groups, and optimism was associated with it in both.
+
+The patterns differed between the two outcomes in young adults. In older adults this was clear only for
+the psychosocial characteristics. Part of it may come from comparing tests with questionnaires.
 
 No direct link between learning and stress was detected, and no difference between age groups in how the
 measures relate to each other. Given the sample size, this does not show that cognition and emotion are
@@ -259,14 +301,15 @@ checksum. To use a copy you already have, add its folder or zip:
 
 ### Step 5. Check the result
 
-The last line should be:
+The last two lines should be:
 
 ```
 142 of 142 manuscript values reproduced
+51 of 51 values added later reproduced
 ```
 
-The check compares the results of RQ1 to RQ5 with 142 numbers copied by hand from the first manuscript
-draft. The network analysis (RQ6) was added later and is not among them. Any number that differs is
+The first line compares RQ1 to RQ5 with 142 numbers copied by hand from the first manuscript draft. The
+second does the same with numbers added to the texts later, including RQ6. Any number that differs is
 listed. Tables are in `results/tables/` and figures in `results/figures/`.
 
 ### If something goes wrong
@@ -295,6 +338,12 @@ listed. Tables are in `results/tables/` and figures in `results/figures/`.
 
 `scripts/common.py` holds the shared functions, `docs/` the codebook and the analysis notes,
 `reference/` the numbers used by the check, and `manuscript/` the draft.
+
+## Author and citation
+
+Tiago Rocha, [ORCID 0009-0003-0287-1336](https://orcid.org/0009-0003-0287-1336). To cite this
+repository, use **Cite this repository** on GitHub, which reads [`CITATION.cff`](CITATION.cff), and cite
+the dataset paper below. Questions can be sent as a GitHub issue.
 
 ## Data and licence
 

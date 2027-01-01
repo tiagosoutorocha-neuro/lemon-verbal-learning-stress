@@ -6,7 +6,9 @@ preregistered and all analyses are exploratory.
 ## Sample
 
 Age is released in five-year bands. Three bands form the young cohort (152 people) and five the older
-cohort (74). One of the 227 records is in the 35-40 band and was left out.
+cohort (74). One of the 227 records is in the 35-40 band, outside both
+cohorts, and was left out. Counting it as young changes the two cohort differences by less than 0.02
+points (`cohort_differences_band.csv`).
 
 Missing data are not imputed. Two kinds of sample are used:
 
@@ -30,7 +32,9 @@ All models are ordinary least squares with HC3 standard errors, adjusted for sex
 - **Block tests.** Wald test that the four coefficients of a block are zero, referred to a chi-square
   distribution with 4 df.
 - **Slopes between outcomes.** The two standardised outcomes are stacked, two rows per person, and
-  all terms interact with the outcome. Standard errors are clustered by participant.
+  all terms interact with the outcome. Both blocks are in the model. Standard errors are clustered by
+  participant. The test compares signed slopes, so it depends on the direction in which stress is
+  scored. It is repeated with the score reversed, and a difference is reported only if it holds in both.
 - **Slopes between cohorts.** `older` x predictor interactions, variables standardised within cohort.
 - **Partial correlations.** Each pair given the other eight variables and the covariates, in the common
   sample. p values from a t distribution, intervals from the Fisher transformation.
@@ -43,9 +47,9 @@ Benjamini-Hochberg q values are computed within these families:
 
 - cohort differences: eight cognitive tests, four psychosocial scales, two outcomes;
 - within-cohort coefficients: the four predictors of a block, separately per cohort and sample;
+- block tests: the four target-block tests of a sample;
+- PSQ subscales: the four subscales;
 - partial correlations: the 45 pairs of a cohort.
-
-Block tests are not corrected.
 
 ## Random numbers
 
@@ -81,13 +85,11 @@ compared and differ by less than 1e-12. What changed:
    presented as an established association.
 2. **Chi-square or F.** With 70 to 73 people the chi-square reference is somewhat liberal. The tables
    give both (`p` and `p_F`). No other block test changes sides of .05.
-3. **Person in the 35-40 band.** The dataset paper counts 153 young participants aged 20 to 35, one
-   more than here. The record in the 35-40 band is probably that person, aged 35. Either include the
-   record or explain the exclusion in the text.
-4. **PSQ gap and covariates.** The cohort difference in perceived stress is less stable than the one
+3. **PSQ gap and covariates.** The cohort difference in perceived stress is less stable than the one
    in verbal learning. It goes from -11.3 to -8.8 points with smoking, AUDIT and the drug screen, and
    to -13.9 with the cognitive block.
-5. **PSQ reference.** The first draft cited Levenstein et al. (1993) with the wrong journal and DOI.
+4. **PSQ reference.** The first draft cited Levenstein et al. (1993) with the wrong journal and DOI.
    The paper is in the *Journal of Psychosomatic Research*, 37(1), 19-32. Corrected in
    `manuscript/manuscript.md`.
-6. **Introduction.** Not drafted yet.
+5. **Introduction.** First draft. References marked "(not read in full)" were checked only by abstract
+   or record and need to be read before submission.

@@ -1,13 +1,14 @@
 """Merge the raw LEMON tables and define cohorts and covariates.
 
-Output: data/derived/analysis_data.csv (one row per participant) and
-results/tables/sample_flow.csv.
+Output: data/derived/analysis_data.csv (one row per participant),
+data/derived/band_35_40.csv (the record outside both cohorts, used in a sensitivity
+analysis) and results/tables/sample_flow.csv.
 """
 import numpy as np
 import pandas as pd
 
 from common import (COGNITIVE, COVARIATES, DERIVED, LEARNING, LIFESTYLE, PSYCHOSOCIAL, RAW, STRESS,
-                    common_sample, save_table)
+                    STRESS_SCALES, common_sample, save_table)
 
 META = "demographics/META_File_IDs_Age_Gender_Education_Drug_Smoke_SKID_LEMON.csv"
 SCORES = {
@@ -18,7 +19,7 @@ SCORES = {
     "cognitive/TAP_Alertness/TAP-Alertness.csv": ["TAP_A_6"],
     "cognitive/LPS/LPS.csv": ["LPS_1"],
     "cognitive/WST/WST.csv": ["WST_1"],
-    "emotion_personality/PSQ.csv": ["PSQ_OverallScore"],
+    "emotion_personality/PSQ.csv": ["PSQ_OverallScore"] + STRESS_SCALES,
     "emotion_personality/LOT-R.csv": ["LOT_Optimism"],
     "emotion_personality/MSPSS.csv": ["MSPSS_total"],
     "emotion_personality/COPE.csv": ["COPE_positiveReframing"],
@@ -86,6 +87,7 @@ def main():
 
     data["cohort"] = np.select([data["age_band"].isin(YOUNG), data["age_band"].isin(OLDER)],
                                ["young", "older"], default="")
+    between = data[data["age_band"] == "35-40"].copy()
     data = data[data["cohort"] != ""].copy()
     data["older"] = (data["cohort"] == "older").astype(int)
     flow.append(("In one of the two cohorts", data))
@@ -94,6 +96,7 @@ def main():
     # and centred within cohort (before any further exclusion).
     midpoint = data["age_band"].str.split("-").str[0].astype(int) + 2.5
     data["age_within"] = midpoint - midpoint.groupby(data["cohort"]).transform("mean")
+    between["age_within"] = 37.5 - midpoint[data["cohort"] == "young"].mean()
 
     # One record has an appointment note typed in the education field.
     data = data[data["education"].notna()].copy()
@@ -124,6 +127,7 @@ def main():
 
     DERIVED.mkdir(parents=True, exist_ok=True)
     data.to_csv(DERIVED / "analysis_data.csv", index=False, lineterminator="\n")
+    between.to_csv(DERIVED / "band_35_40.csv", index=False, lineterminator="\n")
     print(flow.to_string(index=False, na_rep="-"))
 
 

@@ -9,6 +9,8 @@ distributed with each test (also in `data/raw`).
 |---|---|---|---|
 | `CVLT_6` | `cognitive/CVLT/CVLT.csv` | California Verbal Learning Test, correct recalls summed over learning trials 1 to 5 (16 words, maximum 80) | higher = better |
 | `PSQ_OverallScore` | `emotion_personality/PSQ.csv` | Perceived Stress Questionnaire, 20-item version, overall score, last two years | higher = more stress |
+| `PSQ_Worries`, `PSQ_Tension`, `PSQ_Demands` | same file | PSQ subscales | higher = more stress |
+| `PSQ_Joy` | same file | PSQ subscale | higher = more joy |
 
 ## Cognitive block
 

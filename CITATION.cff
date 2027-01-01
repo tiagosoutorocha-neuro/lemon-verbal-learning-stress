@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, together with the dataset paper."
+type: software
+title: "Verbal learning and perceived stress in younger and older adults: cognitive and psychosocial correlates"
+authors:
+  - given-names: Tiago
+    family-names: Rocha
+    orcid: "https://orcid.org/0009-0003-0287-1336"
+repository-code: "https://github.com/tiagosoutorocha-neuro/lemon-verbal-learning-stress"

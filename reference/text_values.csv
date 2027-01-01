@@ -1,0 +1,52 @@
+section,table,where,column,printed
+RQ1c,cohort_differences,variable=PSQ_Demands,estimate,-15.34
+RQ1c,cohort_differences,variable=PSQ_Demands,ci_low,-21.16
+RQ1c,cohort_differences,variable=PSQ_Demands,ci_high,-9.53
+RQ1c,cohort_differences,variable=PSQ_Tension,estimate,-13.42
+RQ1c,cohort_differences,variable=PSQ_Tension,ci_low,-19.07
+RQ1c,cohort_differences,variable=PSQ_Tension,ci_high,-7.76
+RQ1c,cohort_differences,variable=PSQ_Worries,estimate,-13.17
+RQ1c,cohort_differences,variable=PSQ_Worries,ci_low,-18.47
+RQ1c,cohort_differences,variable=PSQ_Worries,ci_high,-7.86
+RQ1c,cohort_differences,variable=PSQ_Joy,estimate,4.06
+RQ1c,cohort_differences,variable=PSQ_Joy,ci_low,-1.62
+RQ1c,cohort_differences,variable=PSQ_Joy,ci_high,9.75
+RQ1c,cohort_differences,variable=PSQ_Joy,q,0.161
+RQ1 sensitivity,cohort_differences_band,outcome=CVLT_6,estimate,-11.57
+RQ1 sensitivity,cohort_differences_band,outcome=PSQ_OverallScore,estimate,-11.48
+RQ2b,older_cognitive_summary,,refits,73
+RQ2b,older_cognitive_summary,,p_below_05,58
+RQ2b,older_cognitive_summary,,p_above_05,15
+RQ4a,slopes_between_outcomes,cohort=older; block=cognitive,p,0.010
+RQ4a,slopes_between_outcomes,cohort=older; block=psychosocial,p,0.007
+RQ4a,slopes_between_outcomes_reversed,cohort=young; block=cognitive,p,0.000
+RQ4a,slopes_between_outcomes_reversed,cohort=young; block=psychosocial,p,0.000
+RQ4a,slopes_between_outcomes_reversed,cohort=older; block=cognitive,p,0.640
+RQ4a,slopes_between_outcomes_reversed,cohort=older; block=psychosocial,p,0.039
+Power,network_detectable,cohort=young,detectable_r,0.24
+Power,network_detectable,cohort=older,detectable_r,0.36
+RQ6a,network_edges,cohort=young; node1=RWT_8; node2=CVLT_6,partial_r,0.33
+RQ6a,network_edges,cohort=young; node1=RWT_8; node2=CVLT_6,ci_low,0.17
+RQ6a,network_edges,cohort=young; node1=RWT_8; node2=CVLT_6,ci_high,0.47
+RQ6a,network_edges,cohort=young; node1=RWT_8; node2=CVLT_6,q,0.004
+RQ6a,network_edges,cohort=young; node1=RWT_8; node2=RWT_20,partial_r,0.28
+RQ6a,network_edges,cohort=young; node1=RWT_8; node2=RWT_20,ci_low,0.12
+RQ6a,network_edges,cohort=young; node1=RWT_8; node2=RWT_20,ci_high,0.43
+RQ6a,network_edges,cohort=young; node1=RWT_8; node2=RWT_20,q,0.022
+RQ6a,network_edges,cohort=young; node1=LOT_Optimism; node2=PSQ_OverallScore,partial_r,-0.27
+RQ6a,network_edges,cohort=young; node1=LOT_Optimism; node2=PSQ_OverallScore,ci_low,-0.42
+RQ6a,network_edges,cohort=young; node1=LOT_Optimism; node2=PSQ_OverallScore,ci_high,-0.11
+RQ6a,network_edges,cohort=young; node1=LOT_Optimism; node2=PSQ_OverallScore,q,0.022
+RQ6a,network_edges,cohort=older; node1=LOT_Optimism; node2=MSPSS_total,partial_r,0.43
+RQ6a,network_edges,cohort=older; node1=LOT_Optimism; node2=MSPSS_total,ci_low,0.20
+RQ6a,network_edges,cohort=older; node1=LOT_Optimism; node2=MSPSS_total,ci_high,0.62
+RQ6a,network_edges,cohort=older; node1=LOT_Optimism; node2=MSPSS_total,q,0.028
+RQ6a,network_edges,cohort=older; node1=LOT_Optimism; node2=PSQ_OverallScore,partial_r,-0.32
+RQ6b,network_edges,cohort=young; node1=CVLT_6; node2=PSQ_OverallScore,partial_r,0.02
+RQ6b,network_edges,cohort=young; node1=CVLT_6; node2=PSQ_OverallScore,ci_low,-0.15
+RQ6b,network_edges,cohort=young; node1=CVLT_6; node2=PSQ_OverallScore,ci_high,0.19
+RQ6b,network_edges,cohort=young; node1=CVLT_6; node2=PSQ_OverallScore,p,0.781
+RQ6b,network_edges,cohort=older; node1=CVLT_6; node2=PSQ_OverallScore,partial_r,0.11
+RQ6b,network_edges,cohort=older; node1=CVLT_6; node2=PSQ_OverallScore,ci_low,-0.15
+RQ6b,network_edges,cohort=older; node1=CVLT_6; node2=PSQ_OverallScore,ci_high,0.35
+RQ6b,network_edges,cohort=older; node1=CVLT_6; node2=PSQ_OverallScore,p,0.416
