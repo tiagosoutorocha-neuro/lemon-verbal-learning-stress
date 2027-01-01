@@ -5,6 +5,7 @@ figure_2  standardised associations within each cohort
 figure_3  cohort difference before and after adding predictor blocks
 figure_4  partial correlations within each cohort
 figure_s1 leave-one-out refits of the cognitive block in the older cohort
+graphical_abstract, graphical_abstract_wide  illustrated summary (see graphical_abstract.py)
 """
 import matplotlib
 
@@ -15,6 +16,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from scipy import stats
 
+import graphical_abstract
 from common import (BLOCKS, COGNITIVE, FIGURES, LABELS, LEARNING, PSYCHOSOCIAL, STRESS, TABLES,
                     TARGET, load_analysis_data)
 
@@ -196,9 +198,11 @@ def figure_s1():
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
     for name, draw in [("figure_1", figure_1), ("figure_2", figure_2), ("figure_3", figure_3),
-                       ("figure_4", figure_4), ("figure_s1", figure_s1)]:
+                       ("figure_4", figure_4), ("figure_s1", figure_s1), ("graphical_abstract", graphical_abstract.tall),
+                       ("graphical_abstract_wide", graphical_abstract.wide)]:
         fig = draw()
-        fig.savefig(FIGURES / f"{name}.png")
+        # 600 dpi keeps the small graphical abstract above the usual minimum size in pixels.
+        fig.savefig(FIGURES / f"{name}.png", dpi=600 if name.startswith("graphical") else 400)
         plt.close(fig)
         print(f"results/figures/{name}.png")
 

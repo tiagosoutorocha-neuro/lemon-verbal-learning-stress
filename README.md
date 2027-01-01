@@ -5,6 +5,7 @@ Code, results and manuscript draft of a cross-sectional study of 226 adults from
 cognitive tests, questionnaires and demographic data. No EEG or MRI data are analysed here.
 
 **Contents:** [Introduction](#introduction) · [Main question](#main-question) · [Short answer](#short-answer) ·
+[Related work](#related-work-and-what-this-study-adds) ·
 [Participants and measures](#participants-and-measures) · [Results](#results) ·
 [Supplementary material](#supplementary-material) · [Limitations](#limitations) · [Conclusion](#conclusion) · [Reproduce the study](#reproduce-the-study) ·
 [Files](#files) ·
@@ -28,6 +29,14 @@ and perceived stress in the same people and tests those differences directly, be
 between the two age groups. A search of PubMed and the web in January 2027 found no earlier study that did
 this for these two outcomes, but it was not a systematic review. The contribution is this direct comparison,
 not the discovery of the age differences.
+
+![Graphical abstract: older adults recall fewer words and report less stress, and each outcome goes along with partly different traits](results/figures/graphical_abstract.png)
+
+*Summary of the study. Differences between age groups are adjusted for sex, education and age within the
+group. Circles (young) and squares (older) mark associations that pass correction for several tests, in
+people with complete data (146 young, 70 older). A missing mark means that no association was detected, not
+that there is none. A wide version for journals is in
+[`graphical_abstract_wide.png`](results/figures/graphical_abstract_wide.png).*
 
 ## Main question
 
@@ -66,6 +75,38 @@ were run, so all results should be read as exploratory.
 | **6a** | Three links in young adults and one in older adults pass correction. |
 | **6b** | No direct link detected in either group. |
 | **6c** | No difference detected in the nine links compared. |
+
+## Related work and what this study adds
+
+**What was already known**
+
+| Study | Who took part | Main finding | What it leaves open |
+|---|---|---|---|
+| [Stone et al., 2017](https://doi.org/10.1016/j.jpsychores.2017.09.016) | About 1.5 million people in the US | Stress falls from about age 50. Employment did not explain it. | Memory was not studied |
+| [Grennan et al., 2022](https://doi.org/10.1037/pag0000710) | 62 younger and 54 older adults | Older adults had poorer cognition and better mental health. The two were not detectably related. | No stress scale or word list. No test of whether the correlates of the two differ. |
+| [Erbey et al., 2020](https://doi.org/10.3389/fpsyg.2020.567133) | 129 people from the dataset used here | A general cognitive score was not correlated with stress in either age group | Word learning was not examined separately. The focus was attention to emotional faces. |
+| [Novotný et al., 2024](https://doi.org/10.1038/s41598-024-52756-3) | Adults aged 33 and over in Brno | Stress went with lower cognition mainly in men aged 65 and over | No young adults under 33. Cognition was measured with a short screening test. |
+| [Barros et al., 2026](https://doi.org/10.3389/fpsyg.2026.1937929) | 77 younger and 69 older adults | Emotional, lifestyle and cognitive reserve factors helped to predict cognition | The authors note that differences between age groups were not formally tested |
+
+**Where this study fits.** These studies describe how cognition and well-being change with age, or how one
+relates to the other. This one asks a different question: do the characteristics that go along with word
+learning also go along with stress, and is that the same in younger and older adults?
+
+**What is new.** The associations are compared directly between the two outcomes and between the two age
+groups, in the same people. The comparison between outcomes is also repeated with the stress scale reversed.
+This mattered: one apparent difference in older adults (RQ4a) disappeared. No earlier study doing this for
+these two outcomes was found, but the search was not systematic.
+
+**How it can be useful**
+
+- **In assessment.** Learning and stress were not detectably linked, so these data give no support for
+  guessing one from the other. Each needs its own measure.
+- **In planning interventions.** Optimism, social support, positive reframing and rumination are candidates
+  to test in studies on stress. This study cannot say whether changing them would reduce stress.
+- **In research.** The code can be reused with other outcomes. The results also show the limits of a sample
+  of this size, which helps to plan larger studies.
+
+The results describe groups. They are not meant for diagnosing or advising individual people.
 
 ## Participants and measures
 
@@ -423,7 +464,8 @@ listed. Tables are in `results/tables/` and figures in `results/figures/`.
 | `scripts/08_figures.py` | | `figures/` |
 | `scripts/09_check_results.py` | | printed on screen |
 
-`scripts/common.py` holds the shared functions, `docs/` the codebook and the analysis notes,
+`scripts/common.py` holds the shared functions, `scripts/graphical_abstract.py` the drawing of the summary
+image, `docs/` the codebook and the analysis notes,
 `reference/` the numbers used by the check, and `manuscript/` the draft.
 
 ## Author and citation
