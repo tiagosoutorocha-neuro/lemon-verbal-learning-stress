@@ -67,4 +67,5 @@ Any other text in a numeric field stops the script with an error.
 `n` sample size. `estimate`, `ci_low`, `ci_high` coefficient and 95% confidence interval. `p` p value.
 `q` Benjamini-Hochberg q value within the family. `wald`, `df` joint test of a block. `p_F` the same
 joint test referred to an F distribution. `r2`, `delta_r2` R² of the model and increment over the
-covariates. `attenuation_*` percent reduction of the cohort coefficient, with bootstrap interval.
+covariates. `partial_r` partial correlation given the other
+eight variables and the covariates. `attenuation_*` percent reduction of the cohort coefficient, with bootstrap interval.

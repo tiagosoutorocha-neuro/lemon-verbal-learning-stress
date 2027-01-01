@@ -1,254 +1,309 @@
-# Age Differences in Verbal Learning and Perceived Stress: Distinct Cognitive and Psychosocial Correlates Within Each Age Group
+# Verbal learning and perceived stress in younger and older adults: cognitive and psychosocial correlates
 
-This repository contains the full analysis code, results, figures and manuscript draft for a
-cross-sectional study comparing younger and older adults on **verbal learning** and **perceived
-stress**, using the publicly available [MPI-LEMON dataset](https://doi.org/10.1038/sdata.2018.308)
-(Babayan et al., 2019). It covers only behavioural tests, questionnaires and demographic data —
-no EEG or MRI. A companion study using the EEG data from the same dataset lives elsewhere.
+Code, results and manuscript draft of a cross-sectional study of 226 adults from the public
+[MPI-LEMON dataset](https://doi.org/10.1038/sdata.2018.308) (Babayan et al., 2019). It uses
+cognitive tests, questionnaires and demographic data. No EEG or MRI data are analysed here.
 
-Everything here — data download, statistics, figures and a final automated check against the
-manuscript — runs from a single command, on a fresh machine, with no manual steps.
+**Contents:** [Main question](#main-question) · [Short answer](#short-answer) ·
+[Participants and measures](#participants-and-measures) · [Results](#results) ·
+[Limitations](#limitations) · [Conclusion](#conclusion) · [Reproduce the study](#reproduce-the-study) ·
+[Files](#files)
 
-## What the study asks
+## Main question
 
-Older adults and younger adults differ, on average, in how much they recall on a word-list
-learning task and in how stressed they say they feel. That much is well known. This study asks a
-more specific set of questions:
+**Do younger and older adults differ in verbal learning and perceived stress, and are these two
+outcomes associated with the same personal characteristics?**
 
-1. **Do the two age groups actually differ** in this sample, once sex and education are accounted
-   for?
-2. **Within each age group**, which everyday cognitive abilities (word fluency, mental flexibility,
-   working memory) go together with verbal learning?
-3. **Within each age group**, which personality and coping traits (optimism, social support,
-   rumination) go together with perceived stress?
-4. Are these patterns **specific to each outcome**, or would the same traits predict either
-   outcome equally well? And are they **the same in both age groups**, or different?
-5. **How much of the age difference** in each outcome can be statistically accounted for by these
-   cognitive and psychosocial characteristics?
-
-## Who was studied
-
-The MPI-LEMON dataset recruited healthy adult volunteers in Leipzig, Germany, in two age bands:
-152 participants aged 20–35 ("young") and 74 aged 55–80 ("older"). After excluding one
-participant in an in-between age band and a handful of people missing key variables, the main
-analyses use **216 participants** (146 young, 70 older) who have both outcomes, all eight
-predictors and all covariates recorded. A full accounting of exactly how the sample narrows down,
-step by step, is produced automatically in `results/tables/sample_flow.csv`.
-
-## What was measured
-
-| | Measure | What it captures |
+| | Research question | Sub-questions |
 |---|---|---|
-| Outcome | CVLT (sum of 5 learning trials) | How many words someone can learn and recall after repeated presentation |
-| Outcome | PSQ overall score | How stressed someone has felt over roughly the last two years, self-reported |
-| Cognitive | Phonemic fluency (RWT) | Words starting with a given letter, generated in 2 minutes |
-| Cognitive | Semantic fluency (RWT) | Animal names generated in 2 minutes |
-| Cognitive | Trail Making Test B | Time to alternate between numbers and letters in order (mental flexibility) |
-| Cognitive | Working memory (TAP) | Accuracy on a working-memory task |
-| Psychosocial | Optimism (LOT-R) | General expectation that good things will happen |
-| Psychosocial | Social support (MSPSS) | Perceived support from family, friends and others |
-| Psychosocial | Positive reframing (Brief COPE) | Tendency to find something good in a difficult situation |
-| Psychosocial | Rumination (CERQ) | Tendency to dwell repetitively on negative events |
+| **RQ1** | Do the age groups differ in the two outcomes? | **1a** Verbal learning. **1b** Perceived stress. |
+| **RQ2** | Which cognitive abilities go along with verbal learning? | **2a** In young adults. **2b** In older adults. |
+| **RQ3** | Which psychosocial characteristics go along with perceived stress? | **3a** In young adults. **3b** In older adults. |
+| **RQ4** | Are the association patterns specific? | **4a** Do they differ between the two outcomes? **4b** Do they differ between age groups? **4c** Does each set of predictors add information about the other outcome? |
+| **RQ5** | How much of the age-group difference shrinks when the predictors are taken into account? | **5a** Verbal learning. **5b** Perceived stress. |
+| **RQ6** | How are all the measures connected to each other? | **6a** Which direct links appear within each age group? **6b** Are learning and stress directly linked? **6c** Do the main links differ between age groups? |
 
-Every variable, its source file and its exact coding is documented in
-[`docs/codebook.md`](docs/codebook.md).
+## Short answer
 
-## What was found
+| | Answer |
+|---|---|
+| **1a** | Yes. Older adults recalled 11.6 fewer words. |
+| **1b** | Yes. Older adults reported 11.5 points less stress. |
+| **2a** | The cognitive tests as a set, and phonemic fluency in particular. |
+| **2b** | Inconclusive. The result changes with the people included. |
+| **3a** | Optimism, social support and positive reframing (less stress), rumination (more stress). |
+| **3b** | The psychosocial set as a whole, and optimism in particular (less stress). |
+| **4a** | Yes, in both age groups. |
+| **4b** | No difference detected, with wide uncertainty. |
+| **4c** | No added information detected. |
+| **5a** | By about a third (32%). |
+| **5b** | By about a fifth (21%), but the interval includes zero. |
+| **6a** | Three links in young adults and one in older adults pass correction. |
+| **6b** | No direct link detected in either group. |
+| **6c** | No difference detected in the nine links compared. |
 
-These are the headline numbers; the manuscript in [`manuscript/manuscript.md`](manuscript/manuscript.md)
-gives the full results with confidence intervals, effect sizes and every supporting statistic. Each
-point below is paired with the figure that shows it — all four are produced automatically by
-`scripts/07_figures.py` and land in `results/figures/`.
+## Participants and measures
 
-### 1. Older adults scored lower on both outcomes
+The young group has 152 people aged 20-35 and the older group 74 people aged 55-80, all volunteers
+from the Leipzig area in Germany. Most analyses use the 216 people (146 young, 70 older) with complete
+data. The number of people at each step is in
+[`sample_flow.csv`](results/tables/sample_flow.csv).
 
-![Figure 1](results/figures/figure_1.png)
+| Role | Measure | In plain words |
+|---|---|---|
+| Outcome | Verbal learning (CVLT) | Words recalled over five readings of a 16-word list (0-80) |
+| Outcome | Perceived stress (PSQ) | Self-reported stress over the last two years (0-100) |
+| Cognitive | Phonemic fluency | Words starting with S in two minutes |
+| Cognitive | Semantic fluency | Animals named in two minutes |
+| Cognitive | Trail Making Test B | Time to connect numbers and letters in alternation. Higher is slower. |
+| Cognitive | Working memory (TAP) | Correct matches in a working memory task |
+| Psychosocial | Optimism (LOT-R) | Expecting good things to happen |
+| Psychosocial | Social support (MSPSS) | Feeling supported by family, friends and others |
+| Psychosocial | Positive reframing (Brief COPE) | Looking for something good in a difficult situation |
+| Psychosocial | Rumination (CERQ) | Dwelling on negative events |
 
-*Small dots are individual participants; the large markers are each cohort's mean with its 95%
-confidence interval.* After adjusting for sex and education, older adults recalled about 11.6
-fewer words on the verbal-learning task (panel a) and reported roughly 11.5 points less stress
-(panel b) than younger adults. Both differences held up when restricting the sample to people with
-the same education level and when adding smoking, alcohol use and drug-screen results as
-covariates. The spread of the dots also shows that the two groups overlap substantially — this is
-a difference in averages, not a clean separation between groups.
+All models take sex, education and age within the group into account. In the text below, *p* is the
+p value of a single test and *q* is the same value corrected for having run several tests. Square
+brackets hold 95% confidence intervals. Coding details are in [`docs/codebook.md`](docs/codebook.md).
 
-### 2. Within each age group, different traits go with each outcome
+## Results
 
-![Figure 2](results/figures/figure_2.png)
+### RQ1. Do the age groups differ?
 
-*Each row is one predictor's standardised association with the outcome, adjusted for the rest of
-its block, sex, education and age within cohort. Filled markers pass correction for multiple
-testing (q < .05); open markers do not.* In young adults (left column of markers in each panel),
-phonemic fluency stands out as the clearest correlate of verbal learning, and optimism, social
-support and positive reframing all go with lower perceived stress while rumination goes with more.
-In older adults, the psychosocial pattern largely repeats — optimism is again the most consistent
-correlate of stress — but the cognitive predictors of verbal learning (panel a, older-adult row)
-mostly fall short of the filled-marker threshold: the single exception behind that block's
-significance is discussed below.
+![Words recalled and perceived stress in young and older adults](results/figures/figure_1.png)
 
-### 3. The older-adult cognitive result does not hold up to removing single participants
+**How to read it.** Each small symbol is a person. The large symbols are group averages with their
+95% confidence intervals, before any adjustment.
 
-![Figure S1](results/figures/figure_s1.png)
+- **1a. Verbal learning: yes.** Older adults recalled 11.6 fewer words [-14.2, -8.9].
+- **1b. Perceived stress: yes.** Older adults scored 11.5 points lower [-16.0, -7.0].
 
-*Each point is the p-value for the cognitive block's association with verbal learning in older
-adults, after refitting the model with exactly one participant removed. The dashed line marks
-p = .05.* On your machine, running the real LEMON data end to end, **58 of the 73 refits land
-above the .05 line** — meaning the result flips from "significant" to "not significant" depending
-on which single person is excluded. This is the clearest piece of evidence in the whole study that
-this particular association is fragile and should not be reported as a stable finding without this
-caveat attached.
+Both differences remained among people with the highest school education (Gymnasium) and after adding
+smoking, alcohol use and a drug screen. The groups still overlap: many older adults recalled more
+words than many young adults.
 
-### 4. The age differences are only partly explained by these characteristics
+### RQ2. Which cognitive abilities go along with verbal learning?
 
-![Figure 3](results/figures/figure_3.png)
+![Associations of each predictor with verbal learning and perceived stress](results/figures/figure_2.png)
 
-*Each panel shows the older-minus-young difference shrinking (or not) as predictor blocks are
-added to the covariate-only model.* The cognitive measures statistically account for about a third
-of the age difference in verbal learning (panel a) — the bar visibly shortens, but a sizeable gap
-remains and stays clearly different from zero. The psychosocial measures account for a smaller and
-less certain share of the age difference in perceived stress (panel b): the bar shortens only a
-little, and its confidence interval includes no change at all. Neither result implies that these
-characteristics *cause* the age difference — only that they move together with it.
+**How to read it.** Panel a answers RQ2 and panel b answers RQ3. Symbols to the right of zero mean
+that higher values go with more words recalled (a) or more stress (b). Symbols to the left mean the
+opposite. Filled symbols pass the correction for several tests.
 
-### Summary of the comparisons between outcomes and cohorts
+- **2a. Young adults.** The four tests together were associated with learning (p < .001). Phonemic
+  fluency was the only one that passed correction (β = 0.28 [0.14, 0.42]).
+- **2b. Older adults: inconclusive.** The four tests together gave p = .039 with 73 people and
+  p = .232 with the 70 who had complete data. No single test passed correction.
 
-Formal statistical tests (not shown as a figure, see `results/tables/slopes_between_outcomes.csv`
-and `slopes_between_cohorts.csv`) confirmed that the patterns in Figure 2 differ between verbal
-learning and perceived stress within each age group — the two outcomes are not predicted by the
-same traits in the same way. No evidence was found that the associations themselves differ in
-strength between the two age groups, though the older-adult sample is small enough that this is an
-imprecise conclusion, not a confirmed absence of difference.
+The next figure shows how sensitive 2b is.
 
-## Repository layout
+![p values for older adults after leaving out one person at a time](results/figures/figure_s1.png)
+
+**How to read it.** The analysis of 73 older adults was repeated 73 times, leaving out a different
+person each time. Each symbol is the p value of one repetition, and the dashed line is .05. The result
+stayed below .05 in 58 repetitions and went above it in 15. Leaving out a single person can therefore
+be enough to change the conclusion.
+
+### RQ3. Which psychosocial characteristics go along with perceived stress?
+
+See panel b of the figure under RQ2.
+
+- **3a. Young adults.** The four scales together were associated with stress (p < .001). Optimism
+  (β = -0.26), social support (β = -0.20) and positive reframing (β = -0.19) went with less stress, and
+  rumination (β = 0.18) with more. All four passed correction.
+- **3b. Older adults.** The four scales together were associated with stress (p = .001). Optimism was
+  the only one that passed correction (β = -0.36 [-0.60, -0.12]).
+
+### RQ4. Are the patterns specific?
+
+- **4a. Between outcomes: yes.** The cognitive tests related differently to learning and to stress
+  (young p < .001, older p = .010), and so did the psychosocial scales (young p < .001, older p = .007).
+- **4b. Between age groups: no difference detected.** This holds for the cognitive tests and learning
+  (p = .771) and for the psychosocial scales and stress (p = .333). Uncertainty is large in the older
+  group, so this does not show that the patterns are equal.
+- **4c. Across domains: nothing detected.** With both sets in the model, the psychosocial scales did
+  not add to learning (young p = .197, older p = .641), nor the cognitive tests to stress (young
+  p = .756, older p = .369).
+
+Tables: [`slopes_between_outcomes.csv`](results/tables/slopes_between_outcomes.csv),
+[`slopes_between_cohorts.csv`](results/tables/slopes_between_cohorts.csv),
+[`within_cohort_cross_blocks.csv`](results/tables/within_cohort_cross_blocks.csv).
+
+### RQ5. How much of the age-group difference shrinks?
+
+![Age-group difference before and after adding the predictors](results/figures/figure_3.png)
+
+**How to read it.** Each row is the difference between older and young adults in one model. The closer
+to zero, the smaller the difference that is left.
+
+- **5a. Verbal learning.** The difference went from -11.4 to -7.7 words when the cognitive tests were
+  added, 32% less [14%, 54%]. A clear difference remained.
+- **5b. Perceived stress.** It went from -11.3 to -9.0 points when the psychosocial scales were added,
+  21% less [-1%, 41%]. The interval includes zero, so this is uncertain.
+
+These percentages describe a change in a statistical model. They do not show that the predictors cause
+the age-group difference.
+
+### RQ6. How are all the measures connected?
+
+![Networks of partial correlations in young and older adults](results/figures/figure_4.png)
+
+**How to read it.** Each line is a link between two measures that is left after taking the other eight
+measures, sex, education and age into account (a partial correlation, from -1 to +1). Blue links are
+positive and orange-brown links are negative. Solid lines pass correction for the 45 pairs tested in
+each group and show their value. Dashed lines do not pass it and are only hints. Lines have no
+direction and do not mean cause.
+
+- **6a. Direct links.** In young adults, phonemic fluency was linked to verbal learning (r = .33) and
+  to semantic fluency (r = .28), and optimism to less stress (r = -.27). In older adults, only optimism
+  and social support were linked (r = .43). No link between a cognitive and a psychosocial measure
+  passed correction.
+- **6b. Learning and stress: no direct link detected.** r = .02 [-.15, .19] in young adults and
+  r = .11 [-.15, .35] in older adults. These intervals still allow weak links, and in older adults
+  moderate ones.
+- **6c. Between age groups: no difference detected.** All nine intervals for the difference between
+  groups include zero.
+
+The older network has fewer lines partly because the group is half the size, so the two drawings should
+not be compared by counting lines. Optimism and stress in older adults is an example: the link is of
+similar size (r = -.32) but does not pass correction for 45 pairs, while it does in RQ3, where four
+predictors are tested.
+
+Tables: [`network_edges.csv`](results/tables/network_edges.csv),
+[`network_cohort_differences.csv`](results/tables/network_cohort_differences.csv).
+
+## Limitations
+
+- **One point in time.** The study compares different people of different ages. It cannot show change
+  with aging, nor cause and effect.
+- **Small older group.** With 70 to 74 people, weak and moderate associations are easily missed. "Not
+  detected" does not mean "absent".
+- **Education.** 55% of the older adults had less than Gymnasium education, against 6% of the young.
+  Adjustment cannot fully separate education and generation from age.
+- **An unstable result.** The cognitive result in older adults (2b) depends on who is included.
+- **Exploratory analysis.** The study was not preregistered and runs many tests. The findings need
+  confirmation in another sample.
+- **Measures.** Stress is self-reported and is not a diagnosis. Age is available only in five-year
+  bands, and reliability could not be checked because only total scores were used.
+- **Who took part.** Relatively healthy volunteers from one German city. The results may not apply to
+  clinical groups or other countries.
+
+## Conclusion
+
+**Younger and older adults differed in both outcomes, and the two outcomes were associated with partly
+different characteristics.** Older adults recalled fewer words and reported less stress. Verbal learning
+went along mainly with phonemic fluency, with clear evidence only in young adults. Perceived stress went
+along with psychosocial characteristics in both groups, above all with optimism.
+
+No direct link between learning and stress was detected, and no difference between age groups in how the
+measures relate to each other. Given the sample size, this does not show that cognition and emotion are
+independent, or that the patterns are the same at all ages. The cognitive tests accounted statistically
+for about a third of the age-group difference in learning. Most of it remains unexplained.
+
+The full text is in [`manuscript/manuscript.md`](manuscript/manuscript.md).
+
+## Reproduce the study
+
+One command downloads the data, runs the analyses, draws the figures and checks the numbers.
+
+### Step 1. Install Python and Git
+
+You need [Python 3.11](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads). The
+package versions in `requirements.txt` were tested with Python 3.11.
+
+### Step 2. Download this repository
 
 ```
-run_all.py                 runs every step below, in order, with one command
-requirements.txt           exact package versions used to produce the results in this repository
-scripts/
-  common.py                 shared paths, variable lists and model-fitting helpers
-  00_get_data.py             finds or downloads the raw data, verifying checksums
-  01_prepare_data.py         merges and cleans the raw files into one analysis table
-  02_cohort_differences.py   question 1: age-group differences
-  03_within_cohort.py        questions 2-3: correlates within each age group
-  04_slope_comparisons.py    question 4: are the patterns outcome- and cohort-specific
-  05_attenuation.py          question 5: how much of the age difference is accounted for
-  06_sensitivity.py          lifestyle covariates, influential-case checks, explained variance
-  07_figures.py              draws the manuscript's figures
-  08_check_results.py        compares every number above against the manuscript, see below
-data/
-  sources.csv                the 26 source files this study uses: path, size, checksum, official URL
-  raw/                        the LEMON files themselves (not committed — see "Getting the data")
-  derived/                    the merged, cleaned analysis table (rebuilt on every run)
-results/
-  tables/                     one CSV per analysis, written by the scripts above
-  figures/                    the manuscript's figures, as PNGs
-reference/
-  manuscript_values.csv       every number transcribed by hand from the original manuscript draft,
-                              used only to verify this code reproduces it — never generated from
-                              the code itself, so the check has no way to pass by circularity
-docs/
-  codebook.md                 every variable: what file it comes from, what it measures, how it is coded
-  analysis_notes.md           model specifications, random seeds, and known open questions
-manuscript/
-  manuscript.md                the full manuscript draft, in English, with figures embedded
+git clone https://github.com/tiagosoutorocha-neuro/lemon-verbal-learning-stress.git
+cd lemon-verbal-learning-stress
 ```
 
-## Reproducing the study
+Without Git, use **Code > Download ZIP** on GitHub, unzip it and open a terminal in the folder.
 
-You need **Python 3.11 or newer**. Nothing else has to be installed by hand — the steps below set
-up an isolated environment, fetch the data if it is not already on your computer, run every
-analysis, draw every figure, and check every number against the manuscript automatically.
+### Step 3. Install the packages
 
-### Windows (PowerShell)
+Windows (PowerShell):
 
 ```powershell
-git clone <repository-url>
-cd lemon-verbal-learning-stress
-
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
+```
+
+macOS or Linux:
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+### Step 4. Run everything
+
+Windows:
+
+```powershell
 .venv\Scripts\python run_all.py
 ```
 
-### macOS or Linux
+macOS or Linux:
 
 ```bash
-git clone <repository-url>
-cd lemon-verbal-learning-stress
-
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python run_all.py
 ```
 
-The whole run takes under a minute once the environment is set up, and ends with the line:
+The 26 data files (about 200 kB) are downloaded only if they are missing, and each is compared with its
+checksum. To use a copy you already have, add its folder or zip:
+
+```powershell
+.venv\Scripts\python run_all.py --from "D:\data\LEMON_download_package"
+```
+
+### Step 5. Check the result
+
+The last line should be:
 
 ```
 142 of 142 manuscript values reproduced
 ```
 
-If that line doesn't appear, the script prints exactly which numbers differ and by how much —
-nothing is hidden or silently rounded.
+The check compares the results of RQ1 to RQ5 with 142 numbers copied by hand from the first manuscript
+draft. The network analysis (RQ6) was added later and is not among them. Any number that differs is
+listed. Tables are in `results/tables/` and figures in `results/figures/`.
 
-### If you already have the raw data somewhere
+### If something goes wrong
 
-The first step (`00_get_data.py`) checks `data/raw/` first, then looks in your Downloads folder
-and a few other common locations, and only reaches out to the GWDG server for whatever it still
-cannot find. Every file is verified against its SHA-256 checksum in `data/sources.csv` regardless
-of where it came from, so the analysis always runs on exactly the same data whether it was
-downloaded just now or three months ago. To point it at a specific folder or zip file:
+| Message | What to do |
+|---|---|
+| `py` or `python3.11` not found | Install Python 3.11 and open a new terminal |
+| `No module named ...` | Repeat step 3 and use the Python inside `.venv`, as in step 4 |
+| A data file could not be downloaded | Check the connection, or use `--from` with an earlier download |
+| A checksum does not match | The file is damaged or was changed at the source. The run stops so that other data are not analysed by mistake. |
 
-```powershell
-.venv\Scripts\python run_all.py --from "D:\path\to\your\LEMON_download_package"
-```
+## Files
 
-### Running one step at a time
+| Script | Question | Main output in `results/` |
+|---|---|---|
+| `scripts/00_get_data.py` | | `data/raw/` |
+| `scripts/01_prepare_data.py` | | `sample_flow` |
+| `scripts/02_cohort_differences.py` | RQ1 | `cohort_differences` |
+| `scripts/03_within_cohort.py` | RQ2, RQ3, RQ4c | `within_cohort_*` |
+| `scripts/04_slope_comparisons.py` | RQ4a, RQ4b | `slopes_between_*` |
+| `scripts/05_attenuation.py` | RQ5 | `attenuation` |
+| `scripts/06_sensitivity.py` | Checks for RQ1, RQ2, RQ5 | `lifestyle_*`, `older_cognitive_*`, `delta_r2` |
+| `scripts/07_network.py` | RQ6 | `network_edges`, `network_cohort_differences` |
+| `scripts/08_figures.py` | | `figures/` |
+| `scripts/09_check_results.py` | | printed on screen |
 
-Each script in `scripts/` can also be run on its own, as long as the scripts before it have been
-run at least once (each one reads the previous step's output from `data/derived/` or
-`results/tables/`):
+`scripts/common.py` holds the shared functions, `docs/` the codebook and the analysis notes,
+`reference/` the numbers used by the check, and `manuscript/` the draft.
 
-```powershell
-.venv\Scripts\python scripts\02_cohort_differences.py
-```
+## Data and licence
 
-## How the numbers are verified
+Babayan, A., Erbey, M., Kumral, D., et al. (2019). A mind-brain-body dataset of MRI, EEG, cognition,
+emotion, and peripheral physiology in young and old adults. *Scientific Data, 6*, 180308.
+https://doi.org/10.1038/sdata.2018.308
 
-This is not a "trust me" reproducibility claim. `08_check_results.py` reads
-[`reference/manuscript_values.csv`](reference/manuscript_values.csv) — 142 values copied by hand
-from the original manuscript draft, independently of this code — and compares each one against
-the freshly computed table to within rounding error. If a single one of the 142 doesn't match, the
-script reports it by name and exits with an error instead of printing a false "all good." This
-file was never generated from the analysis code, specifically so the check cannot pass just
-because the same bug produced both sides of the comparison.
-
-## Data source and terms of use
-
-Babayan, A., Erbey, M., Kumral, D., et al. (2019). A mind-brain-body dataset of MRI, EEG,
-cognition, emotion, and peripheral physiology in young and old adults. *Scientific Data, 6*,
-180308. https://doi.org/10.1038/sdata.2018.308
-
-The behavioural files are distributed by the Max Planck Institute for Human Cognitive and Brain
-Sciences at
-https://ftp.gwdg.de/pub/misc/MPI-Leipzig_Mind-Brain-Body-LEMON/Behavioural_Data_MPILMBB_LEMON/.
-`data/raw/` and `data/derived/` hold individual-level records and are deliberately excluded from
-version control (see `.gitignore`) — they are fetched by `00_get_data.py`, never committed to this
-repository. The terms of use published on
-[NITRC](https://www.nitrc.org/projects/mpilmbb/) ask that no attempt be made to identify or
-contact participants; nothing in this repository works against that.
-
-## Limitations, in brief
-
-The design is cross-sectional, so none of this speaks to change over time within a person, nor to
-cause and effect. The older-adult sample is small for models with several predictors at once,
-which is precisely why one of the headline associations in that group (the cognitive block's link
-to verbal learning) turned out to depend on a handful of borderline cases — this is documented
-openly rather than smoothed over. Education differed sharply between the two age groups and cannot
-be fully separated from age itself. The full discussion, including what is not yet settled about
-this analysis, is in the manuscript's Limitations section and in
-[`docs/analysis_notes.md`](docs/analysis_notes.md).
-
-## Citing this work
-
-If you use this code or reproduce this analysis, please cite the original dataset paper above, and
-this repository for the analysis code itself.
+The data come from the
+[GWDG server](https://ftp.gwdg.de/pub/misc/MPI-Leipzig_Mind-Brain-Body-LEMON/Behavioural_Data_MPILMBB_LEMON/)
+and are not included in this repository. Their terms, shown on
+[NITRC](https://www.nitrc.org/projects/mpilmbb/), ask users not to try to identify or contact
+participants. The licence in [`LICENSE`](LICENSE) covers the code only.

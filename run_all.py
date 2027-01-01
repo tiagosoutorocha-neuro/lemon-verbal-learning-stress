@@ -20,8 +20,9 @@ STEPS = [
     "04_slope_comparisons.py",
     "05_attenuation.py",
     "06_sensitivity.py",
-    "07_figures.py",
-    "08_check_results.py",
+    "07_network.py",
+    "08_figures.py",
+    "09_check_results.py",
 ]
 PACKAGES = ["numpy", "pandas", "scipy", "statsmodels", "matplotlib"]
 

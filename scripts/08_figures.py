@@ -3,6 +3,7 @@
 figure_1  outcomes by cohort, unadjusted
 figure_2  standardised associations within each cohort
 figure_3  cohort difference before and after adding predictor blocks
+figure_4  partial correlations within each cohort
 figure_s1 leave-one-out refits of the cognitive block in the older cohort
 """
 import matplotlib
@@ -14,7 +15,8 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from scipy import stats
 
-from common import (BLOCKS, FIGURES, LABELS, LEARNING, STRESS, TABLES, TARGET, load_analysis_data)
+from common import (BLOCKS, COGNITIVE, FIGURES, LABELS, LEARNING, PSYCHOSOCIAL, STRESS, TABLES,
+                    TARGET, load_analysis_data)
 
 COLOUR = {"young": "#0072B2", "older": "#C04E00"}
 MARKER = {"young": "o", "older": "s"}
@@ -124,6 +126,54 @@ def figure_3():
     return fig
 
 
+def figure_4():
+    edges = pd.read_csv(TABLES / "network_edges.csv")
+    # Clockwise from the top: stress, psychosocial block, learning, cognitive block.
+    order = [STRESS] + PSYCHOSOCIAL + [LEARNING] + COGNITIVE[::-1]
+    angle = np.pi / 2 - 2 * np.pi * np.arange(len(order)) / len(order)
+    place = {v: np.array([np.cos(a), np.sin(a)]) for v, a in zip(order, angle)}
+    short = {STRESS: "Perceived stress", LEARNING: "Verbal learning", "TMT_5": "Trail Making B\n(time)",
+             "COPE_positiveReframing": "Positive\nreframing", "LOT_Optimism": "Optimism",
+             "MSPSS_total": "Social\nsupport", "RWT_8": "Phonemic\nfluency",
+             "RWT_20": "Semantic\nfluency", "TAP_WM_6": "Working\nmemory"}
+    fill = {**dict.fromkeys(COGNITIVE, "#9ECAE1"), **dict.fromkeys(PSYCHOSOCIAL, "#FDD0A2"),
+            LEARNING: "#2171B5", STRESS: "#D95F0E"}
+    sign = {True: "#08519C", False: "#A63603"}
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.7), layout="constrained")
+    for ax, cohort, name in zip(axes, ["young", "older"], "ab"):
+        rows = edges[edges["cohort"] == cohort]
+        for _, r in rows[rows["p"] < 0.05].iterrows():
+            a, b = place[r["node1"]], place[r["node2"]]
+            kept = r["q"] < 0.05
+            colour = sign[r["partial_r"] > 0]
+            ax.plot(*zip(a, b), color=colour, lw=1 + 5 * abs(r["partial_r"]) if kept else 0.9,
+                    ls="-" if kept else (0, (4, 3)), zorder=1)
+            if kept:
+                middle = (a + b) / 2
+                middle = middle * (1.2 if np.hypot(*middle) > 0.9 else 1)  # beside short lines
+                ax.text(*middle, f"{r['partial_r']:+.2f}".replace("0.", ".").replace("-", "\u2212"),
+                        ha="center", va="center", fontsize=8, color=colour, zorder=2,
+                        bbox={"fc": "white", "ec": "none", "pad": 1})
+        for v, (x, y) in place.items():
+            ax.scatter(x, y, s=120, color=fill[v], edgecolor="black", lw=0.8, zorder=3,
+                       marker="s" if v in (LEARNING, STRESS) else "o")
+            side = "center" if abs(x) < 0.1 else ("left" if x > 0 else "right")
+            ax.text(x * 1.13 + 0.06 * np.sign(x) * (abs(x) >= 0.1), y * 1.15, short.get(v, LABELS[v]), ha=side, fontsize=8,
+                    va="center" if side != "center" else ("bottom" if y > 0 else "top"))
+        ax.set(xlim=(-1.75, 1.75), ylim=(-1.35, 1.35), aspect="equal",
+               title=f"{NAME[cohort]}, n = {rows['n'].iloc[0]}")
+        ax.axis("off")
+        letter(ax, name, -0.04)
+    handles = [Line2D([], [], color=sign[True], lw=2, label="positive, q < .05"),
+               Line2D([], [], color=sign[False], lw=2, label="negative, q < .05"),
+               Line2D([], [], color=GREY, lw=0.9, ls=(0, (4, 3)), label="p < .05, q ≥ .05"),
+               Line2D([], [], color="white", mec="black", marker="s", ms=7, lw=0, label="outcome"),
+               Line2D([], [], color="white", mec="black", marker="o", ms=7, lw=0, label="predictor")]
+    fig.legend(handles=handles, loc="outside lower center", ncols=5, columnspacing=1.4)
+    return fig
+
+
 def figure_s1():
     table = pd.read_csv(TABLES / "older_cognitive_leave_one_out.csv").sort_values("p")
     blocks = pd.read_csv(TABLES / "within_cohort_blocks.csv")
@@ -146,7 +196,7 @@ def figure_s1():
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
     for name, draw in [("figure_1", figure_1), ("figure_2", figure_2), ("figure_3", figure_3),
-                       ("figure_s1", figure_s1)]:
+                       ("figure_4", figure_4), ("figure_s1", figure_s1)]:
         fig = draw()
         fig.savefig(FIGURES / f"{name}.png")
         plt.close(fig)

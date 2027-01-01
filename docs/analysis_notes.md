@@ -32,6 +32,8 @@ All models are ordinary least squares with HC3 standard errors, adjusted for sex
 - **Slopes between outcomes.** The two standardised outcomes are stacked, two rows per person, and
   all terms interact with the outcome. Standard errors are clustered by participant.
 - **Slopes between cohorts.** `older` x predictor interactions, variables standardised within cohort.
+- **Partial correlations.** Each pair given the other eight variables and the covariates, in the common
+  sample. p values from a t distribution, intervals from the Fisher transformation.
 - **Attenuation.** 100 x (1 - coefficient with block / coefficient without block). It describes how a
   coefficient changes when variables are added. It does not estimate mediation.
 
@@ -40,7 +42,8 @@ All models are ordinary least squares with HC3 standard errors, adjusted for sex
 Benjamini-Hochberg q values are computed within these families:
 
 - cohort differences: eight cognitive tests, four psychosocial scales, two outcomes;
-- within-cohort coefficients: the four predictors of a block, separately per cohort and sample.
+- within-cohort coefficients: the four predictors of a block, separately per cohort and sample;
+- partial correlations: the 45 pairs of a cohort.
 
 Block tests are not corrected.
 
@@ -50,7 +53,8 @@ Block tests are not corrected.
 |---|---|---|
 | `05_attenuation.py` | 20261225 | 1,200 bootstrap samples, drawn within cohort |
 | `06_sensitivity.py` | 20261226 | 1,200 bootstrap samples for the increment in R² |
-| `07_figures.py` | 1 | horizontal jitter of points in figure 1 |
+| `07_network.py` | 20261224 | 2,000 bootstrap samples for differences between cohorts |
+| `08_figures.py` | 1 | horizontal jitter of points in figure 1 |
 
 ## Relation to the earlier scripts
 
@@ -62,7 +66,8 @@ compared and differ by less than 1e-12. What changed:
 - Data loading was repeated in the four scripts and is now done once, in `01_prepare_data.py`.
 - Files are identified by checksum, and text in numeric fields raises an error instead of silently
   becoming missing.
-- The partial correlation networks were left out because the manuscript does not use them.
+- The partial correlation networks (`07_network.py`) match the earlier edge tables. The pooled network
+  was dropped, and the bootstrap now uses 2,000 samples and a new seed.
 - In the earlier table of R² increments, the older-minus-young row showed the bootstrap mean. It now
   shows the observed difference (verbal learning -0.035, perceived stress -0.028). The intervals are
   unchanged. The manuscript does not report these values.

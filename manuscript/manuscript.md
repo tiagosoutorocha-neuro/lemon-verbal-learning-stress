@@ -1,4 +1,4 @@
-# Age-group differences in verbal learning and perceived stress: Cognitive and psychosocial correlates in a cross-sectional analysis of MPI-LEMON
+# Verbal learning and perceived stress in younger and older adults: Cognitive and psychosocial correlates
 
 [Authors and affiliations]
 
@@ -17,7 +17,7 @@ trials 1-5) and perceived stress (PSQ overall score). Predictors were four cogni
 psychosocial measures (optimism, perceived social support, positive reframing, rumination). Linear
 regressions with HC3 standard errors were adjusted for sex, education and approximate age within
 cohort. Wald tests evaluated predictor blocks, slope differences between outcomes and
-cohort-by-predictor interactions.
+cohort-by-predictor interactions. Partial correlations described the links among all ten measures.
 
 **Results.** Older adults scored 11.58 points lower on verbal learning (95% CI -14.23 to -8.93;
 n = 224) and 11.50 points lower on perceived stress (95% CI -15.97 to -7.03; n = 218). Among young
@@ -27,6 +27,8 @@ perceived stress in young (Wald = 37.25, p < .001) and older adults (Wald = 18.4
 optimism was the most consistent individual correlate. Evidence for the cognitive block in older
 adults depended on case selection (p = .039 with n = 73; p = .232 with n = 70). Slopes differed
 between outcomes within each cohort, but no moderation by cohort was detected.
+No partial correlation between verbal learning and perceived stress was detected in young (r = .02) or
+older adults (r = .11).
 
 **Conclusion.** Mean differences between age cohorts coexist with association patterns between people
 that are partly specific to each outcome. The findings do not show that cognition and emotion are
@@ -39,13 +41,15 @@ MPI-LEMON
 
 [To be written.]
 
-The study addressed five questions:
+The study addressed six questions:
 
 1. Do young and older adults differ in verbal learning and perceived stress?
 2. Which cognitive characteristics are associated with verbal learning within each cohort?
 3. Which psychosocial characteristics are associated with perceived stress within each cohort?
 4. Do the association patterns differ between outcomes and between cohorts?
 5. How much do the predictor blocks attenuate the mean differences between cohorts?
+6. How are the predictors and outcomes linked to each other when all are considered together, and are
+   verbal learning and perceived stress directly linked?
 
 ## Methods
 
@@ -122,7 +126,14 @@ cohorts* were compared with cohort-by-predictor interactions.
 Intervals came from 1,200 bootstrap samples stratified by cohort. Attenuation describes a change in a
 coefficient and is not an estimate of mediation.
 
-The main analyses of associations, slopes and attenuation used the common sample of participants with
+*Partial correlations* among the eight predictors and two outcomes were estimated within each cohort.
+Each pair was adjusted for the other eight variables, sex, education and age within cohort. The
+Benjamini-Hochberg correction covered the 45 pairs of a cohort. For nine pairs (each outcome with the
+four predictors of its own block, and the two outcomes with each other), the difference between cohorts
+had a percentile interval from 2,000 bootstrap samples drawn within cohort. The links are undirected and
+not causal.
+
+The main analyses of associations, slopes, attenuation and partial correlations used the common sample of participants with
 both outcomes, all eight predictors and all covariates (n = 216). Block tests were repeated in the
 larger samples that required only the variables of each model. Further sensitivity analyses added
 smoking, AUDIT score and the urine drug screen as covariates (n = 215) and, for the cognitive block in
@@ -226,6 +237,25 @@ points. The estimated attenuation was 20.7%, with an interval that includes zero
 **Figure 3.** Older-minus-young difference in verbal learning (a) and perceived stress (b) with
 covariates only and after adding predictor blocks (n = 216).
 
+### Links among all measures
+
+In young adults, three of 45 partial correlations passed correction: phonemic fluency with verbal
+learning (r = .33; 95% CI .17 to .47; q = .004), phonemic with semantic fluency (r = .28; 95% CI .12 to
+.43; q = .022) and optimism with perceived stress (r = -.27; 95% CI -.42 to -.11; q = .022). In older
+adults, only optimism and social support did (r = .43; 95% CI .20 to .62; q = .028). No link between a
+cognitive and a psychosocial measure passed correction in either cohort (Figure 4).
+
+Verbal learning and perceived stress were not detectably linked in young (r = .02; 95% CI -.15 to .19;
+p = .781) or older adults (r = .11; 95% CI -.15 to .35; p = .416). The bootstrap intervals for the
+difference between cohorts included zero for all nine pairs compared.
+
+![Figure 4](../results/figures/figure_4.png)
+
+**Figure 4.** Partial correlations among predictors and outcomes in young (a) and older adults (b),
+common sample. Each link is adjusted for the other eight measures, sex, education and age within cohort.
+Solid lines: q < .05, with the coefficient. Dashed lines: p < .05 and q ≥ .05. The older cohort is
+smaller, so the number of lines should not be compared between panels.
+
 ## Discussion
 
 Older adults recalled fewer words and reported less stress than young adults. Both differences were
@@ -237,7 +267,9 @@ Within cohorts, phonemic fluency was the clearest correlate of verbal learning i
 psychosocial block was associated with perceived stress in both cohorts, and optimism was its most
 consistent component. The formal comparisons showed that the slopes differ between the two outcomes.
 They gave no evidence that the associations differ in strength between young and older adults. The
-lack of detectable associations across domains is not evidence that cognition and emotion are
+partial correlation between verbal learning and perceived stress was close to zero in young adults and
+small in older adults, where the interval is also compatible with a moderate link. The lack of
+detectable associations across domains is therefore not evidence that cognition and emotion are
 independent.
 
 About a third of the cohort difference in verbal learning was accounted for, statistically, by the
