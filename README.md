@@ -42,6 +42,7 @@ outcomes and between age groups, instead of only noting which results are signif
 | **2b** | Inconclusive. The result changes with the people included. |
 | **3a** | Optimism, social support and positive reframing (less stress), rumination (more stress). |
 | **3b** | The psychosocial set as a whole, and optimism in particular (less stress). |
+| **3a, 3b** | In both groups the link is with worries, tension and low joy. It was not detected for demands. |
 | **4a** | Yes in young adults. In older adults, only the psychosocial pattern clearly differs. |
 | **4b** | No difference detected, with wide uncertainty in the older group. |
 | **4c** | No added information detected. |
@@ -132,6 +133,12 @@ See panel b of the figure under RQ2.
 - **3b. Older adults.** The four scales together were associated with stress (p = .001). Optimism was
   the only one that passed correction (β = -0.36 [-0.60, -0.12]).
 
+**Which part of stress is involved?** In both groups the four scales were associated with worries, tension
+and joy (q ≤ .036), but not detectably with demands (young p = .141, older p = .248). They therefore go
+along with how people feel under stress more than with how many demands they report. This also calls for
+caution: questions about optimism, rumination, worries and joy are partly similar in content, which can
+make the associations stronger. Table: [`stress_subscales.csv`](results/tables/stress_subscales.csv).
+
 ### RQ4. Are the patterns specific?
 
 - **4a. Between outcomes: yes in young adults, partly in older adults.** This test compares associations
@@ -149,7 +156,8 @@ See panel b of the figure under RQ2.
   performance tasks, while stress and the psychosocial scales are questionnaires.
 - **4b. Between age groups: no difference detected.** This holds for the cognitive tests and learning
   (p = .771) and for the psychosocial scales and stress (p = .333). Uncertainty is large in the older
-  group, so this does not show that the patterns are equal.
+  group, so this does not show that the patterns are equal. The intervals still
+  allow differences of up to about 0.5 standard deviations for a single predictor.
 - **4c. Across domains: nothing detected.** With both sets in the model, the psychosocial scales did
   not add to learning (young p = .197, older p = .641), nor the cognitive tests to stress (young
   p = .756, older p = .369).
@@ -215,7 +223,8 @@ Tables: [`network_edges.csv`](results/tables/network_edges.csv),
   "absent".
 - **Two types of measure.** Questionnaires tend to go together with questionnaires, and performance tasks
   with performance tasks. Part of the specific patterns may reflect this and not a real separation between
-  cognition and emotion.
+  cognition and emotion. Some questions about optimism, rumination, worries and joy are also similar in
+  content.
 - **Education.** 55% of the older adults had less than Gymnasium education, against 6% of the young.
   The differences remained among people with Gymnasium education only, but schooling and generation still
   cannot be fully separated from age.
@@ -232,7 +241,8 @@ Tables: [`network_edges.csv`](results/tables/network_edges.csv),
 **Younger and older adults differed in both outcomes, and the two outcomes were associated with partly
 different characteristics.** Older adults recalled fewer words and reported less stress. Verbal learning
 went along mainly with phonemic fluency, with clear evidence only in young adults. Perceived stress went
-along with psychosocial characteristics in both groups, and optimism was associated with it in both.
+along with psychosocial characteristics in both groups, and optimism was associated with it in both. These links concern worries, tension and low
+joy, and were not detected for demands.
 
 The patterns differed between the two outcomes in young adults. In older adults this was clear only for
 the psychosocial characteristics. Part of it may come from comparing tests with questionnaires.
@@ -299,13 +309,15 @@ checksum. To use a copy you already have, add its folder or zip:
 .venv\Scripts\python run_all.py --from "D:\data\LEMON_download_package"
 ```
 
+To ignore copies on your computer and test the download itself, add `--download`.
+
 ### Step 5. Check the result
 
 The last two lines should be:
 
 ```
 142 of 142 manuscript values reproduced
-51 of 51 values added later reproduced
+66 of 66 values added later reproduced
 ```
 
 The first line compares RQ1 to RQ5 with 142 numbers copied by hand from the first manuscript draft. The
@@ -331,7 +343,7 @@ listed. Tables are in `results/tables/` and figures in `results/figures/`.
 | `scripts/03_within_cohort.py` | RQ2, RQ3, RQ4c | `within_cohort_*` |
 | `scripts/04_slope_comparisons.py` | RQ4a, RQ4b | `slopes_between_*` |
 | `scripts/05_attenuation.py` | RQ5 | `attenuation` |
-| `scripts/06_sensitivity.py` | Checks for RQ1, RQ2, RQ5 | `lifestyle_*`, `older_cognitive_*`, `delta_r2` |
+| `scripts/06_sensitivity.py` | Checks for RQ1, RQ2, RQ3, RQ5 | `lifestyle_*`, `older_cognitive_*`, `stress_subscales`, `learning_ceiling`, `delta_r2` |
 | `scripts/07_network.py` | RQ6 | `network_edges`, `network_cohort_differences` |
 | `scripts/08_figures.py` | | `figures/` |
 | `scripts/09_check_results.py` | | printed on screen |

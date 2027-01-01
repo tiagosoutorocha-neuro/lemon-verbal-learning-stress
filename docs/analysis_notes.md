@@ -48,7 +48,7 @@ Benjamini-Hochberg q values are computed within these families:
 - cohort differences: eight cognitive tests, four psychosocial scales, two outcomes;
 - within-cohort coefficients: the four predictors of a block, separately per cohort and sample;
 - block tests: the four target-block tests of a sample;
-- PSQ subscales: the four subscales;
+- PSQ subscales: the four subscales, for the cohort differences and, per cohort, for the block tests;
 - partial correlations: the 45 pairs of a cohort.
 
 ## Random numbers

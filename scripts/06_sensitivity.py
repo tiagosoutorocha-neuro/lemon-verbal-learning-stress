@@ -6,16 +6,20 @@ drug screen as extra covariates.
 Older cohort, cognitive block: influence statistics and leave-one-out refits, because
 the block test depends on which cases are included.
 
+Psychosocial block by stress subscale (RQ3), because some questionnaire items overlap in
+content, and share of participants close to the maximum of the word-learning score (RQ2).
+
 Increment in R2 for each target block, with bootstrap intervals.
 
 Outputs: lifestyle_models.csv, lifestyle_attenuation.csv, older_cognitive_influence.csv,
-older_cognitive_leave_one_out.csv, older_cognitive_summary.csv, delta_r2.csv
+older_cognitive_leave_one_out.csv, older_cognitive_summary.csv, stress_subscales.csv,
+learning_ceiling.csv, delta_r2.csv
 """
 import numpy as np
 import pandas as pd
 
 from common import (BLOCKS, COGNITIVE, COVARIATE_TERMS, COVARIATES, CROSS, LEARNING, LIFESTYLE,
-                    LIFESTYLE_TERMS, STRESS, TARGET, add_zscores, coefficient, common_sample,
+                    LIFESTYLE_TERMS, PSYCHOSOCIAL, STRESS, STRESS_SCALES, TARGET, add_fdr, add_zscores, coefficient, common_sample,
                     joint_test, load_analysis_data, ols, save_table)
 
 SEED = 20261226
@@ -86,6 +90,31 @@ def older_cognitive_stability(data):
     return table, pd.DataFrame(rows)
 
 
+def stress_subscales(data):
+    """The RQ3 block test with each PSQ subscale in place of the overall score."""
+    terms = ["z_" + p for p in PSYCHOSOCIAL]
+    rows = []
+    for cohort in ["young", "older"]:
+        sample = common_sample(data[data["cohort"] == cohort])
+        sample = add_zscores(sample, STRESS_SCALES + PSYCHOSOCIAL)
+        for scale in STRESS_SCALES:
+            full = ols("z_" + scale, terms + COVARIATE_TERMS, sample)
+            base = ols("z_" + scale, COVARIATE_TERMS, sample)
+            rows.append({"cohort": cohort, "subscale": scale, "n": len(sample),
+                         **joint_test(full, terms), "delta_r2": full.rsquared - base.rsquared})
+    return add_fdr(pd.DataFrame(rows), by="cohort")
+
+
+def learning_ceiling(data):
+    """Participants at or near the maximum of 80 words."""
+    rows = []
+    for cohort in ["young", "older"]:
+        words = data.loc[data["cohort"] == cohort, LEARNING].dropna()
+        rows.append({"cohort": cohort, "n": len(words), "highest": words.max(),
+                     "n_at_80": int((words == 80).sum()), "n_76_or_more": int((words >= 76).sum())})
+    return rows
+
+
 def r_squared(y, x):
     residual = y - x @ np.linalg.lstsq(x, y, rcond=None)[0]
     return 1 - np.sum(residual ** 2) / np.sum((y - y.mean()) ** 2)
@@ -132,6 +161,10 @@ def main():
     save_table([{"refits": len(leave_one_out), "p_below_05": below,
                  "p_above_05": len(leave_one_out) - below, "p_min": leave_one_out["p"].min(),
                  "p_max": leave_one_out["p"].max()}], "older_cognitive_summary")
+    subscales = stress_subscales(data)
+    save_table(subscales, "stress_subscales")
+    ceiling = learning_ceiling(data)
+    save_table(ceiling, "learning_ceiling")
     save_table(delta_r2(data), "delta_r2")
 
     for r in attenuation:
@@ -141,6 +174,12 @@ def main():
     print(f"Older cognitive block, leave-one-out: p from {leave_one_out['p'].min():.3f} to "
           f"{leave_one_out['p'].max():.3f}; below .05 in {below} refits and above it in "
           f"{len(leave_one_out) - below}")
+
+    for _, r in subscales.iterrows():
+        print(f"Psychosocial block -> {r['subscale']:11s} {r['cohort']}: p = {r['p']:.3g}, q = {r['q']:.3g}")
+    for r in ceiling:
+        print(f"Word learning, {r['cohort']}: highest score {r['highest']:.0f} of 80, "
+              f"{r['n_76_or_more']} of {r['n']} with 76 or more")
 
 
 if __name__ == "__main__":

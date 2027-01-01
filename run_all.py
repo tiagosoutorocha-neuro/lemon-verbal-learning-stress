@@ -3,7 +3,8 @@
     python run_all.py
     python run_all.py --from "D:/data/MPI_LEMON_required"
 
---from is passed to scripts/00_get_data.py (folder or zip with an earlier download).
+--from (folder or zip with an earlier download) and --download (ignore other copies on
+this computer) are passed to scripts/00_get_data.py.
 """
 import platform
 import subprocess

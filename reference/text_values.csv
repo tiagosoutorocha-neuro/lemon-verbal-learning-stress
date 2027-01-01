@@ -50,3 +50,18 @@ RQ6b,network_edges,cohort=older; node1=CVLT_6; node2=PSQ_OverallScore,partial_r,
 RQ6b,network_edges,cohort=older; node1=CVLT_6; node2=PSQ_OverallScore,ci_low,-0.15
 RQ6b,network_edges,cohort=older; node1=CVLT_6; node2=PSQ_OverallScore,ci_high,0.35
 RQ6b,network_edges,cohort=older; node1=CVLT_6; node2=PSQ_OverallScore,p,0.416
+RQ2a ceiling,learning_ceiling,cohort=young,highest,76
+RQ2a ceiling,learning_ceiling,cohort=young,n_at_80,0
+RQ2a ceiling,learning_ceiling,cohort=older,n_at_80,0
+RQ3 subscales,stress_subscales,cohort=young; subscale=PSQ_Worries,q,0.000
+RQ3 subscales,stress_subscales,cohort=young; subscale=PSQ_Tension,q,0.000
+RQ3 subscales,stress_subscales,cohort=young; subscale=PSQ_Joy,q,0.000
+RQ3 subscales,stress_subscales,cohort=young; subscale=PSQ_Demands,p,0.141
+RQ3 subscales,stress_subscales,cohort=young; subscale=PSQ_Demands,delta_r2,0.047
+RQ3 subscales,stress_subscales,cohort=older; subscale=PSQ_Worries,q,0.001
+RQ3 subscales,stress_subscales,cohort=older; subscale=PSQ_Tension,q,0.036
+RQ3 subscales,stress_subscales,cohort=older; subscale=PSQ_Joy,q,0.000
+RQ3 subscales,stress_subscales,cohort=older; subscale=PSQ_Demands,p,0.248
+RQ3 subscales,stress_subscales,cohort=older; subscale=PSQ_Demands,delta_r2,0.076
+RQ4b,slopes_between_cohorts_coefficients,sample=common; outcome=PSQ_OverallScore; role=target; predictor=LOT_Optimism,ci_low,-0.41
+RQ4b,slopes_between_cohorts_coefficients,sample=common; outcome=PSQ_OverallScore; role=target; predictor=MSPSS_total,ci_high,0.50

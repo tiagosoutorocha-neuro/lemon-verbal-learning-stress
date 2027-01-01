@@ -10,6 +10,7 @@ never reaches the analysis.
 
     python scripts/00_get_data.py
     python scripts/00_get_data.py --from "D:/data/MPI_LEMON_required"
+    python scripts/00_get_data.py --download
 """
 import argparse
 import csv
@@ -70,10 +71,14 @@ def main():
     parser = argparse.ArgumentParser(description="Get the LEMON files used in this study.")
     parser.add_argument("--from", dest="source", type=Path,
                         help="folder or zip with an earlier LEMON download")
+    parser.add_argument("--download", action="store_true",
+                        help="ignore copies elsewhere on this computer and use the official server")
     args = parser.parse_args()
     if args.source and not args.source.exists():
         raise SystemExit(f"--from: {args.source} does not exist.")
     places = ([args.source] if args.source else []) + USUAL_PLACES
+    if args.download:
+        places = []
 
     with open(SOURCES, newline="", encoding="utf-8") as f:
         sources = list(csv.DictReader(f))

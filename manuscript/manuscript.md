@@ -24,7 +24,8 @@ n = 224) and 11.50 points lower on perceived stress (95% CI -15.97 to -7.03; n =
 adults, the cognitive block was associated with verbal learning (Wald = 43.65, df = 4, p < .001),
 mainly through phonemic fluency (β = 0.280, q < .001). The psychosocial block was associated with
 perceived stress in young (Wald = 37.25, p < .001) and older adults (Wald = 18.44, p = .001), and
-optimism was the most consistent individual correlate. Evidence for the cognitive block in older
+optimism was the most consistent individual correlate. This block was associated with the worries, tension
+and joy subscales in both cohorts, but not detectably with demands. Evidence for the cognitive block in older
 adults depended on case selection (p = .039 with n = 73; p = .232 with n = 70). Slopes differed
 between outcomes in young adults. In older adults this held for the psychosocial block, while the result
 for the cognitive block depended on the direction in which stress was scored. No moderation by cohort was
@@ -114,7 +115,8 @@ should not be read as recognition or delayed memory.
 Perceived stress was the overall score of the 20-item Perceived Stress Questionnaire (Levenstein et
 al., 1993; Fliege et al., 2001), which refers to the last two years. Higher scores indicate more
 perceived stress. It is not a clinical diagnosis. The subscales for worries, tension, joy and demands were
-analysed separately to describe the cohort difference.
+analysed separately to describe the cohort difference and to see which parts of the score the
+psychosocial block was associated with.
 
 ### Predictors and covariates
 
@@ -172,7 +174,7 @@ older adults, left out one participant at a time.
 
 Individual coefficients were corrected with the Benjamini-Hochberg procedure within each block and
 cohort (q values). The correction was also applied to the four block tests of
-each sample and to the four stress subscales. The smallest partial correlation detectable with 80% power
+each sample and, within each analysis, to the four stress subscales. The smallest partial correlation detectable with 80% power
 at an uncorrected .05 level was .24 in young and .36 in older adults. Analyses were run in Python 3.11 with statsmodels.
 
 ## Results
@@ -203,7 +205,8 @@ Large symbols are unadjusted means with 95% confidence intervals.
 
 In young adults, the cognitive block was associated with verbal learning (n = 146; Wald = 43.65;
 df = 4; p < .001; model R² = .325). Phonemic fluency had the clearest individual association
-(β = 0.280; 95% CI 0.142 to 0.419; q < .001). Slower Trail Making Test B performance went along with
+(β = 0.280; 95% CI 0.142 to 0.419; q < .001). A ceiling effect is unlikely, since the highest score was 76
+of 80 words. Slower Trail Making Test B performance went along with
 lower verbal learning before correction (β = -0.162; p = .027) but not after it (q = .054).
 
 In older adults the evidence was inconclusive (Table 2). The block was not significant in the common
@@ -240,6 +243,10 @@ p = .001; model R² = .302). Optimism was the only predictor that passed correct
 -0.595 to -0.123; q = .011). Rumination was associated with more perceived stress before correction
 (β = 0.243; 95% CI 0.004 to 0.482; p = .047; q = .093).
 
+By subscale, the block was associated with worries, tension and joy in young (all q < .001) and older
+adults (worries q = .001; tension q = .036; joy q < .001). No association with demands was detected in young
+(p = .141; ΔR² = .047) or older adults (p = .248; ΔR² = .076).
+
 ![Figure 2](../results/figures/figure_2.png)
 
 **Figure 2.** Standardised associations with verbal learning (a) and perceived stress (b) within each
@@ -256,7 +263,8 @@ scored; p = .640 reversed), so a difference was not established.
 No difference between cohorts was detected in the slopes of the cognitive block for verbal learning
 (p = .771) or of the psychosocial block for perceived stress (p = .333). The same held for the
 psychosocial block and verbal learning (p = .701) and for the cognitive block and perceived stress
-(p = .329). Confidence intervals were wide in older adults, so these results do not show that the
+(p = .329). Confidence intervals were wide. For single predictors of the matching block, they
+extended to differences of -0.41 to 0.50 standard deviations, so these results do not show that the
 slopes are equal.
 
 With both blocks in the model, the block from the other domain did not add detectable information.
@@ -320,6 +328,11 @@ work could contribute to this. In British civil servants, mental health improved
 after retirement, more so after demanding jobs (Fleischmann et al., 2020). In the United States survey,
 however, employment did not explain the decline of stress with age (Stone et al., 2017). Employment was
 not examined here.
+
+The psychosocial block went along with worries, tension and low joy, and not detectably with demands, the
+subscale with the largest cohort difference. These characteristics may be related more to the experience of
+stress than to the demands that people report. Part of the association may also reflect similar content,
+since items on optimism, rumination, worries and joy overlap in meaning.
 
 Phonemic fluency should not be read as a pure measure of executive function or verbal ability. In a study
 of healthy adults and patients, processing speed was the best predictor of fluency (McDowd et al., 2011
