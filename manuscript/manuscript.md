@@ -47,9 +47,14 @@ list-learning tests, including in samples with age ranges close to the present o
 (not read in full)). They also tend to report less stress. In a survey of about 1.5 million people in the
 United States, about 47% of those aged 20-30 and 21% of those aged 70-80 reported stress on the previous
 day. None of the characteristics examined, employment included, accounted for the decline (Stone et al.,
-2017).
+2017). The two differences also appear together: in 116 healthy adults, the older group had poorer cognitive
+performance but fewer symptoms of anxiety, depression and loneliness (Grennan et al., 2022).
 
-How the two outcomes relate to each other is less clear. In a population sample from Brno, perceived
+How the two outcomes relate to each other is less clear. In a study of 98 adults aged 19 to 89, everyday
+stress was related to poorer performance on the more demanding memory tests (VonDras et al., 2005 (not read
+in full)). In an earlier analysis of 129 participants of the present dataset, a composite cognitive score
+was not correlated with three stress factors in young or older adults (Erbey et al., 2020). That study
+concerned attention to emotional faces and did not examine verbal learning separately. In a population sample from Brno, perceived
 stress went along with lower cognitive performance mainly in men aged 65 and over (Novotný et al., 2024).
 In a middle-aged Swedish sample, people with lasting stress rated their memory as worse, but did not
 differ from others in objective memory performance over ten years (Rönnlund et al., 2013 (not read in
@@ -389,6 +394,11 @@ https://doi.org/10.1207/s15327558ijbm0401_6
 Dang, J., King, K. M., & Inzlicht, M. (2020). Why are self-report and behavioral measures weakly
 correlated? *Trends in Cognitive Sciences, 24*(4), 267-269. https://doi.org/10.1016/j.tics.2020.01.007
 
+Erbey, M., Roebbig, J., Babayan, A., Kumral, D., Reinelt, J., Reiter, A. M. F., Schaare, L., Uhlig, M.,
+Nierhaus, T., Van der Meer, E., Gaebler, M., & Villringer, A. (2020). Positivity in younger and in older age:
+Associations with future time perspective and socioemotional functioning. *Frontiers in Psychology, 11*,
+567133. https://doi.org/10.3389/fpsyg.2020.567133
+
 Fleischmann, M., Xue, B., & Head, J. (2020). Mental health before and after retirement: Assessing the
 relevance of psychosocial working conditions: The Whitehall II prospective study of British civil
 servants. *The Journals of Gerontology: Series B, 75*(2), 403-413. https://doi.org/10.1093/geronb/gbz042
@@ -408,6 +418,10 @@ https://doi.org/10.1198/000313006X152649
 Glaesmer, H., Hoyer, J., Klotsche, J., & Herzberg, P. Y. (2008). Die deutsche Version des
 Life-Orientation-Tests (LOT-R) zum dispositionellen Optimismus und Pessimismus. *Zeitschrift für
 Gesundheitspsychologie, 16*(1), 26-31. https://doi.org/10.1026/0943-8149.16.1.26
+
+Grennan, G., Balasubramani, P. P., Vahidi, N., Ramanathan, D., Jeste, D. V., & Mishra, J. (2022).
+Dissociable neural mechanisms of cognition and well-being in youth versus healthy aging. *Psychology and
+Aging, 37*(7), 827-842. https://doi.org/10.1037/pag0000710
 
 Knoll, N., Rieckmann, N., & Schwarzer, R. (2005). Coping as a mediator between personality and stress
 outcomes: A longitudinal study with cataract surgery patients. *European Journal of Personality,
@@ -445,6 +459,10 @@ https://doi.org/10.1037/0022-3514.67.6.1063
 Stone, A. A., Schneider, S., & Broderick, J. E. (2017). Psychological stress declines rapidly from age 50
 in the United States: Yet another well-being paradox. *Journal of Psychosomatic Research, 103*, 22-28.
 https://doi.org/10.1016/j.jpsychores.2017.09.016
+
+VonDras, D. D., Powless, M. R., Olson, A. K., Wheeler, D., & Snudden, A. L. (2005). Differential effects of
+everyday stress on the episodic memory test performances of young, mid-life, and older adults. *Aging &
+Mental Health, 9*(1), 60-70. https://doi.org/10.1080/13607860412331323782
 
 Zimet, G. D., Dahlem, N. W., Zimet, S. G., & Farley, G. K. (1988). The Multidimensional Scale of
 Perceived Social Support. *Journal of Personality Assessment, 52*(1), 30-41.

@@ -4,11 +4,30 @@ Code, results and manuscript draft of a cross-sectional study of 226 adults from
 [MPI-LEMON dataset](https://doi.org/10.1038/sdata.2018.308) (Babayan et al., 2019). It uses
 cognitive tests, questionnaires and demographic data. No EEG or MRI data are analysed here.
 
-**Contents:** [Main question](#main-question) · [Short answer](#short-answer) ·
+**Contents:** [Introduction](#introduction) · [Main question](#main-question) · [Short answer](#short-answer) ·
 [Participants and measures](#participants-and-measures) · [Results](#results) ·
-[Limitations](#limitations) · [Conclusion](#conclusion) · [Reproduce the study](#reproduce-the-study) ·
+[Supplementary material](#supplementary-material) · [Limitations](#limitations) · [Conclusion](#conclusion) · [Reproduce the study](#reproduce-the-study) ·
 [Files](#files) ·
 [Author and citation](#author-and-citation)
+
+## Introduction
+
+Older adults tend to do worse on memory tests and yet to feel better. In a
+[study of 116 healthy adults](https://doi.org/10.1037/pag0000710), the older group had poorer cognitive
+performance and fewer symptoms of anxiety, depression and loneliness than the younger group. In a
+[survey of about 1.5 million people](https://doi.org/10.1016/j.jpsychores.2017.09.016) in the United States,
+about 47% of those aged 20-30 and 21% of those aged 70-80 had felt stressed on the previous day. These
+age differences are therefore not new. The dataset used here is not new to the topic either: an
+[earlier study](https://doi.org/10.3389/fpsyg.2020.567133) of part of the same participants found no
+correlation between a general cognitive score and three stress scores in young or older adults.
+
+What is less clear is whether memory and stress go along with the same personal characteristics, and
+whether this is the same at different ages. Studies often answer by noting that one association is
+significant and another is not, which does not show that the two differ. This study looks at word learning
+and perceived stress in the same people and tests those differences directly, between the two outcomes and
+between the two age groups. A search of PubMed and the web in January 2027 found no earlier study that did
+this for these two outcomes, but it was not a systematic review. The contribution is this direct comparison,
+not the discovery of the age differences.
 
 ## Main question
 
@@ -26,10 +45,6 @@ outcomes associated with the same personal characteristics?**
 
 RQ1 to RQ4 are the main questions. RQ5 and RQ6 are complementary. This order was set after the analyses
 were run, so all results should be read as exploratory.
-
-**What the study adds.** Age differences in word learning and in stress are already known. Here both are
-examined in the same people, and the study tests directly whether the associations differ between
-outcomes and between age groups, instead of only noting which results are significant.
 
 ## Short answer
 
@@ -78,16 +93,32 @@ brackets hold 95% confidence intervals. Coding details are in [`docs/codebook.md
 
 ## Results
 
+Each main figure answers one or more research questions. Figure S1 is a check of one result and is
+explained under [Supplementary material](#supplementary-material).
+
+| Figure | What it shows | Answers |
+|---|---|---|
+| [Figure 1](#rq1-do-the-age-groups-differ) | Words recalled and stress in each age group | RQ1 |
+| [Figure 2](#rq2-which-cognitive-abilities-go-along-with-verbal-learning) | Characteristics that go along with each outcome | RQ2 (panel a), RQ3 (panel b), background for RQ4 |
+| [Figure 3](#rq5-how-much-of-the-age-group-difference-shrinks) | Age-group difference before and after adding the predictors | RQ5 |
+| [Figure 4](#rq6-how-are-all-the-measures-connected) | Links among all ten measures | RQ6 |
+| [Figure S1](#figure-s1-how-stable-is-the-cognitive-result-in-older-adults) | Stability of one result in older adults | Check of RQ2b |
+
 ### RQ1. Do the age groups differ?
 
 ![Words recalled and perceived stress in young and older adults](results/figures/figure_1.png)
 
+**Figure 1. Word learning (a) and perceived stress (b) in young and older adults.**
+
 **How to read it.** Each small symbol is a person. The large symbols are group averages with their
-95% confidence intervals, before any adjustment.
+95% confidence intervals, before any adjustment. Blue circles are young adults and orange squares are older
+adults.
+
+**What it shows.** The older group is lower in both panels: fewer words recalled, which is worse, and less
+stress, which is better. The points overlap a lot, so age group alone does not tell how a given person did.
 
 - **1a. Verbal learning: yes.** Older adults recalled 11.6 fewer words [-14.2, -8.9].
 - **1b. Perceived stress: yes.** Older adults scored 11.5 points lower [-16.0, -7.0].
-
 - **1c. Aspects of stress.** The questionnaire has four parts. Older adults scored lower on demands (-15.3
   [-21.2, -9.5]), tension (-13.4 [-19.1, -7.8]) and worries (-13.2 [-18.5, -7.9]). For joy the difference
   was not clear (+4.1 [-1.6, 9.8]).
@@ -98,34 +129,34 @@ from about age 50, and employment did not explain the fall.
 
 Both main differences remained among people with the highest school education (Gymnasium) and after adding
 smoking, alcohol use and a drug screen. They were practically the same when the one person in the 35-40
-band, who belongs to neither group, was counted as young. The groups still overlap: many older adults recalled more
-words than many young adults.
+band, who belongs to neither group, was counted as young.
 
 ### RQ2. Which cognitive abilities go along with verbal learning?
 
 ![Associations of each predictor with verbal learning and perceived stress](results/figures/figure_2.png)
 
+**Figure 2. Characteristics associated with word learning (a) and perceived stress (b).**
+
 **How to read it.** Panel a answers RQ2 and panel b answers RQ3. Symbols to the right of zero mean
 that higher values go with more words recalled (a) or more stress (b). Symbols to the left mean the
-opposite. Filled symbols pass the correction for several tests.
+opposite. Filled symbols pass the correction for several tests. Blue circles are young adults and orange squares
+are older adults.
+
+**What it shows.** In panel a, only phonemic fluency in young adults is filled. In panel b, all four symbols are
+filled in young adults, and only optimism is filled in older adults. The lines are longer in older adults
+because the group is smaller and the estimates are less precise.
 
 - **2a. Young adults.** The four tests together were associated with learning (p < .001). Phonemic
   fluency was the only one that passed correction (β = 0.28 [0.14, 0.42]).
 - **2b. Older adults: inconclusive.** The four tests together gave p = .039 with 73 people and
   p = .232 with the 70 who had complete data. No single test passed correction.
 
-The next figure shows how sensitive 2b is.
-
-![p values for older adults after leaving out one person at a time](results/figures/figure_s1.png)
-
-**How to read it.** The analysis of 73 older adults was repeated 73 times, leaving out a different
-person each time. Each symbol is the p value of one repetition, and the dashed line is .05. The result
-stayed below .05 in 58 repetitions and went above it in 15. Leaving out a single person can therefore
-be enough to change the conclusion.
+How sensitive this result is to single participants is shown in
+[Figure S1](#figure-s1-how-stable-is-the-cognitive-result-in-older-adults).
 
 ### RQ3. Which psychosocial characteristics go along with perceived stress?
 
-See panel b of the figure under RQ2.
+The answer is in panel b of [Figure 2](#rq2-which-cognitive-abilities-go-along-with-verbal-learning).
 
 - **3a. Young adults.** The four scales together were associated with stress (p < .001). Optimism
   (β = -0.26), social support (β = -0.20) and positive reframing (β = -0.19) went with less stress, and
@@ -140,6 +171,8 @@ caution: questions about optimism, rumination, worries and joy are partly simila
 make the associations stronger. Table: [`stress_subscales.csv`](results/tables/stress_subscales.csv).
 
 ### RQ4. Are the patterns specific?
+
+Figure 2 shows the associations. The tests below compare them formally and have no figure of their own.
 
 - **4a. Between outcomes: yes in young adults, partly in older adults.** This test compares associations
   with their sign, so the answer can depend on whether a high stress score means more or less stress. It
@@ -171,8 +204,14 @@ Tables: [`slopes_between_outcomes.csv`](results/tables/slopes_between_outcomes.c
 
 ![Age-group difference before and after adding the predictors](results/figures/figure_3.png)
 
+**Figure 3. Difference between older and young adults before and after adding the predictors.**
+
 **How to read it.** Each row is the difference between older and young adults in one model. The closer
 to zero, the smaller the difference that is left.
+
+**What it shows.** In panel a, the difference moves towards zero when the cognitive tests are added and barely
+moves with the psychosocial scales. In panel b, the changes are small compared with the width of the lines.
+No line reaches zero, so a difference remains in every model.
 
 - **5a. Verbal learning.** The difference went from -11.4 to -7.7 words when the cognitive tests were
   added, 32% less [14%, 54%]. A clear difference remained.
@@ -186,11 +225,16 @@ the age-group difference, and they are not the share of aging that is explained.
 
 ![Networks of partial correlations in young and older adults](results/figures/figure_4.png)
 
+**Figure 4. Links among the eight predictors and the two outcomes in young (a) and older adults (b).**
+
 **How to read it.** Each line is a link between two measures that is left after taking the other eight
 measures, sex, education and age into account (a partial correlation, from -1 to +1). Blue links are
 positive and orange-brown links are negative. Solid lines pass correction for the 45 pairs tested in
 each group and show their value. Dashed lines do not pass it and are only hints. Lines have no
 direction and do not mean cause.
+
+**What it shows.** Every solid line joins measures of the same kind: cognitive measures with each other or with
+word learning, and psychosocial measures with each other or with stress. No line, solid or dashed, joins verbal learning and perceived stress.
 
 - **6a. Direct links.** In young adults, phonemic fluency was linked to verbal learning (r = .33) and
   to semantic fluency (r = .28), and optimism to less stress (r = -.27). In older adults, only optimism
@@ -213,6 +257,37 @@ predictors are tested.
 
 Tables: [`network_edges.csv`](results/tables/network_edges.csv),
 [`network_cohort_differences.csv`](results/tables/network_cohort_differences.csv).
+
+## Supplementary material
+
+### Figure S1. How stable is the cognitive result in older adults?
+
+![p values for older adults after leaving out one person at a time](results/figures/figure_s1.png)
+
+**Figure S1. Test of the cognitive predictors of word learning in older adults, leaving out one person at a
+time.**
+
+**Why it is here.** The answer to RQ2b changed with the people included, so this figure checks whether it
+depends on single participants.
+
+**How to read it.** The analysis of 73 older adults was repeated 73 times, leaving out a different person
+each time. Each symbol is the p value of one repetition, sorted from lowest to highest. The dashed line is
+.05 and the solid line is the result with everyone included (p = .039).
+
+**What it shows.** The p value stayed below .05 in 58 repetitions and went above it in 15, with values from
+.012 to .178. Leaving out a single person can be enough to change the conclusion, so the result is treated as
+inconclusive and not as a finding.
+
+### Supplementary tables
+
+| Table | What it checks |
+|---|---|
+| [`cohort_differences_education.csv`](results/tables/cohort_differences_education.csv) | RQ1 among people with Gymnasium education only |
+| [`lifestyle_models.csv`](results/tables/lifestyle_models.csv) | RQ1 after adding smoking, alcohol use and a drug screen |
+| [`cohort_differences_band.csv`](results/tables/cohort_differences_band.csv) | RQ1 with the person in the 35-40 band counted as young |
+| [`learning_ceiling.csv`](results/tables/learning_ceiling.csv) | RQ2: nobody reached the maximum of 80 words, so the test was not too easy |
+| [`stress_subscales.csv`](results/tables/stress_subscales.csv) | RQ3 for each part of the stress questionnaire |
+| [`network_detectable.csv`](results/tables/network_detectable.csv) | Smallest correlation that each group could detect |
 
 ## Limitations
 
@@ -241,8 +316,8 @@ Tables: [`network_edges.csv`](results/tables/network_edges.csv),
 **Younger and older adults differed in both outcomes, and the two outcomes were associated with partly
 different characteristics.** Older adults recalled fewer words and reported less stress. Verbal learning
 went along mainly with phonemic fluency, with clear evidence only in young adults. Perceived stress went
-along with psychosocial characteristics in both groups, and optimism was associated with it in both. These links concern worries, tension and low
-joy, and were not detected for demands.
+along with psychosocial characteristics in both groups, and optimism was associated with it in both. These
+links concern worries, tension and low joy, and were not detected for demands.
 
 The patterns differed between the two outcomes in young adults. In older adults this was clear only for
 the psychosocial characteristics. Part of it may come from comparing tests with questionnaires.
