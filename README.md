@@ -1,4 +1,4 @@
-# Age differences in verbal learning and perceived stress: a reanalysis of MPI-LEMON
+# Age Differences in Verbal Learning and Perceived Stress: Distinct Cognitive and Psychosocial Correlates Within Each Age Group
 
 This repository contains the full analysis code, results, figures and manuscript draft for a
 cross-sectional study comparing younger and older adults on **verbal learning** and **perceived
